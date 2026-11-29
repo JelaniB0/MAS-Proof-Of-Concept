@@ -1,0 +1,2 @@
+-r ../difficulty/requirements.txt
+requests

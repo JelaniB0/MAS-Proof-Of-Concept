@@ -1,0 +1,10 @@
+{"sample_id":"demo_01","question":"A laboratory starts with 23 sample tubes, receives 18 more, and uses 9 during an experiment. How many sample tubes remain?"}
+{"sample_id":"demo_02","question":"A cyclist travels 18 kilometers in 45 minutes at a constant speed. What is that speed in kilometers per hour?"}
+{"sample_id":"demo_03","question":"A backpack costs $80 before discounts and tax. The shop applies a 15 percent discount, then adds 10 percent sales tax to the discounted price. What is the final price?"}
+{"sample_id":"demo_04","question":"An urn contains 7 red balls and 5 blue balls. Two balls are drawn uniformly at random without replacement. What is the probability that both are red? Give an exact fraction."}
+{"sample_id":"demo_05","question":"Solve 2x^2 - 7x + 3 = 0 over the real numbers. Show the factorization and give both roots."}
+{"sample_id":"demo_06","question":"Find the smallest positive integer that leaves remainder 2 when divided by 3, remainder 3 when divided by 5, and remainder 2 when divided by 7. Explain your reasoning."}
+{"sample_id":"demo_07","question":"A robot moves from (0,0) to (4,3) using only steps one unit right or one unit up. How many distinct paths avoid the point (2,1)? Explain the counting."}
+{"sample_id":"demo_08","question":"Write a Python function is_balanced(text) that checks whether parentheses (), square brackets [], and braces {} are correctly nested and matched. Ignore all other characters. Explain its time and space complexity and include examples."}
+{"sample_id":"demo_09","question":"What does this Python code print, why does it behave that way, and how would you fix the function so separate calls do not share a default list?\n\ndef add_item(x, items=[]):\n    items.append(x)\n    return items\n\nprint(add_item(1))\nprint(add_item(2))"}
+{"sample_id":"demo_10","question":"Let a_1 = sqrt(2) and a_(n+1) = sqrt(2 + a_n) for n >= 1. Prove that the sequence is increasing and bounded above, prove that it converges, and determine its limit."}

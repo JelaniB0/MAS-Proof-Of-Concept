@@ -1,0 +1,4 @@
+__pycache__/
+outputs/
+*.sqlite3
+*.sqlite3-*
