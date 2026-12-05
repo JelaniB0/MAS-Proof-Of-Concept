@@ -1,0 +1,10 @@
+.env
+.env.*
+config.local.json
+.DS_Store
+.venv/
+.venv311/
+BAMAS/venv-research/
+BAMAS/research/.venv/
+__pycache__/
+*.py[cod]

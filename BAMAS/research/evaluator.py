@@ -1,14 +1,29 @@
 import re
 import math
+
 def extract_final_answer(text):
     if not isinstance(text, str) or not text.strip():
         return None
-    # the explicit GSM8K final-answer marker
+
     if "####" in text:
         text = text.rsplit("####", 1)[1]
+
+    else:
+        patterns = [
+            r"(?:final answer|answer)\s*(?:is|:|=)\s*\$?\s*(-?\d[\d,]*(?:\.\d+)?)",
+            r"(?:it will take|takes|will take)\s+\$?(-?\d[\d,]*(?:\.\d+)?)",
+        ]
+
+        for pattern in patterns:
+            matches = re.findall(pattern, text, re.IGNORECASE)
+            if matches:
+                return matches[-1].replace(",", "")
+
     numbers = re.findall(r"-?\d[\d,]*(?:\.\d+)?", text)
+
     if numbers:
         return numbers[-1].replace(",", "")
+
     return None
 
 
@@ -38,8 +53,6 @@ def calculate_reward(correctness, cost, budget, cost_weight):
     return reward
 
 def calculate_cost(input_tokens, output_tokens, input_price, output_price):
-
     input_cost = (input_tokens / 1_000_000) * input_price
     output_cost = (output_tokens / 1_000_000) * output_price
-
     return input_cost + output_cost

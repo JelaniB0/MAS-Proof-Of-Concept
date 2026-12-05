@@ -5,7 +5,7 @@ from llm_client import generate_answer
 from evaluator import evaluate_answer, calculate_cost, calculate_reward
 import json
 import csv
-from contextual_bandit import LinUCB
+from linucb import LinUCB
 import numpy as np
 
 PREDICTOR_DIR = Path(os.environ["DIFFICULTY_PREDICTOR_DIR"])
@@ -77,7 +77,7 @@ results = []
 MODEL_PRICES = {
     0: {"input": 0.05, "output": 0.40},  # GPT-5 nano
     1: {"input": 0.40, "output": 1.60},  # GPT-4.1 mini
-    2: {"input": 1.375, "output": 11.00}  # GPT-5.1, provisional
+    2: {"input": 1.375, "output": 11.00}  # GPT-5.1
 }
 def save_results(results, output_path):
     if not results:
