@@ -157,6 +157,59 @@ Results are saved incrementally as a CSV file in the `results/` directory.
 
 ## 7. Running Tests
 
+### Fixed-model baselines on the 2,216-question Condition B pool
+
+From the repository root, run all weak (`gpt-5-nano`), all intermediate
+(`gpt-4.1-mini`), and all strong (`gpt-5.1`) separately:
+
+```powershell
+.\.venv-research\Scripts\python.exe -m BAMAS.research.evaluate_baselines
+```
+
+Use `--model weak`, `--model intermediate`, or `--model strong` for one baseline.
+`--limit 1` checks one question per model; omit it to resume the full dataset.
+`--workers 4` allows four concurrent requests within each model's run.
+`--dry-run` validates data and displays settings without calling Azure.
+
+The runner reads the Azure key and `/openai/v1/` endpoint from `.env`.
+It always requests the original experiment deployment names, ignoring the
+different cheap/medium/strong aliases that may be configured for other projects.
+It sends the unmodified question to the Responses API with `max_output_tokens=500`,
+uses the existing grader, and uses the experiment's fixed input/output prices
+per million tokens: weak $0.05/$0.40, intermediate $0.40/$1.60, strong $1.375/$11.
+Recorded costs cover answering tokens only and do not apply caching discounts.
+
+Results are saved beside the two existing Condition B CSVs:
+
+- `results/gsm8k_baseline_all_weak.csv`
+- `results/gsm8k_baseline_all_intermediate.csv`
+- `results/gsm8k_baseline_all_strong.csv`
+
+Each has a `.responses.jsonl` checkpoint containing raw responses, a
+`.manifest.json` with dataset/grader hashes and request/cost settings, and a
+`.summary.json` with completion count, accuracy, estimated cost and latency.
+Re-running resumes saved question IDs; a changed dataset, grader, endpoint or
+price configuration requires a separate output directory. Incomplete and empty
+answers are retained and graded exactly as in the existing runs.
+The 2,216-question pool excludes predictor fitting but includes its validation
+questions; it is not the official 1,319-question GSM8K test set.
+
+The three CSVs use the exact column order of `gsm8k_conditionB_finalres.csv`.
+Difficulty columns reuse that file's per-question features; UCB columns remain
+empty because a fixed-model baseline does not calculate bandit scores.
+`selection_phase` is `fixed_baseline`. Extra response and provenance fields
+remain in the JSONL checkpoints. To re-export saved responses without API calls:
+
+```powershell
+.\.venv-research\Scripts\python.exe -m BAMAS.research.evaluate_baselines --export-only
+```
+
+Baseline checkpointing and request-contract tests run offline:
+
+```powershell
+.\.venv-research\Scripts\python.exe -m unittest discover -s BAMAS/research/tests -p test_baselines.py -v
+```
+
 From the `research/` directory:
 
 ```bash
@@ -184,3 +237,45 @@ API cost is estimated using input and output token counts and model-specific pri
 ### Dataset Limitations
 
 The GSM8K pilot is not an independent evaluation because GSM8K was used in training the difficulty predictor. A suitable evaluation dataset and protocol must be established before drawing conclusions about generalization or the effectiveness of the proposed approach.
+
+## 9. Evaluation figures
+
+For complete setup, saved inputs, predictor figures, and reproduction commands,
+see [the graph reproduction guide](../../results/visuals/README.md).
+
+Generate PNG and editable SVG figures for the three fixed-model baselines and
+the two Condition B LinUCB runs:
+
+```powershell
+.\.venv-research\Scripts\python.exe -m BAMAS.research.plot_results
+```
+
+Open `results/visuals/index.html` for the gallery. `comparisons/` contains
+accuracy, response time, cost, tokens, reward, cumulative totals, paired outcomes,
+and answer-completeness figures. Each `linucb_*/` folder contains routing
+timelines, difficulty-selection heatmaps, correlations, selected-model outcomes,
+UCB score diagnostics, and learning/reward figures. `data/` holds summary tables
+and `snapshots/` holds the exact source CSVs. `manifest.json` records source
+hashes, the common question IDs, completion counts, and chart captions.
+
+Every exported image contains one graph. Cumulative and rolling curves, input/
+output/total token usage, and individual routing diagnostics are separate files.
+The gallery also includes a cost-versus-accuracy Pareto plot and matched-question
+tables of each router's cost savings and accuracy changes against every baseline.
+Positive savings mean lower estimated answering cost; positive accuracy changes
+mean higher correctness. Superseded images are preserved under `archive/previous_layout/`.
+
+Each LinUCB section also has a grouped bar chart of average weak/intermediate/
+strong-pool difficulty estimates conditioned on the answering model called.
+All three bars within a group average the same selected questions. Call counts
+and numeric means are shown, with matching CSV tables in `visuals/data/`.
+The warm-start run has an additional chart excluding its 30 forced warm-start
+questions; a model never selected in that phase is marked `No calls`.
+
+Comparisons use the intersection of question IDs completed by all five runs;
+partial baseline snapshots are labeled explicitly. Individual LinUCB plots use
+their full 2,216 rows. Use `--window 100` to choose a smoothing window and
+`--watch --refresh-seconds 120` to refresh as the baseline CSVs grow, with a final
+export when all five runs have 2,216 questions. Dependencies are listed in
+`requirements-plots.txt`. The plotting code validates question IDs, recorded
+costs/rewards and aligned difficulty features before producing comparisons.

@@ -1,0 +1,204 @@
+{
+  "created_at_utc": "2026-12-08T20:21:12.652962+00:00",
+  "figures": [
+    {
+      "file": "01_difficulty_training_convergence.png",
+      "caption": "Stars mark restored best checkpoints; early stopping uses patience 12. Each line is a single head.\nThe three selected heads are averaged at inference. Recorded histories contain validation error, not training loss.",
+      "recommended_use": "Main presentation: explains learning and checkpoint selection.",
+      "method": "Rendered from recorded metrics; no retraining or invented training losses.",
+      "pixels": [
+        3200,
+        1800
+      ],
+      "sha256": "34641bca1acb7716186f141b39e68445feafcfed9fdee0400b178cfdbb65a72d"
+    },
+    {
+      "file": "02_difficulty_validation_selection.png",
+      "caption": "Each benchmark family receives equal weight during configuration selection. Balanced sampling uses inverse square-root\ntraining-family size. The small validation difference is a selection result, not a claim of statistical significance.",
+      "recommended_use": "Report methods: explains why the final configuration was selected.",
+      "method": "Rendered from recorded metrics; no retraining or invented training losses.",
+      "pixels": [
+        3200,
+        1800
+      ],
+      "sha256": "49a2f3b991b400e784739fc8eca6fa83e284b276b1143111f6d8aa0e465def0a"
+    },
+    {
+      "file": "03_difficulty_held_out_error.png",
+      "caption": "Pooled MSE averages observed errors equally across the three historical model pools. Family-mean uses training outcomes.\nPaired MSE reduction: 0.01432; 95% bootstrap interval [0.01245, 0.01619]. Exploratory historical test split.",
+      "recommended_use": "Main presentation: strongest concise predictor result.",
+      "method": "Rendered from recorded metrics; no retraining or invented training losses.",
+      "pixels": [
+        3200,
+        1800
+      ],
+      "sha256": "4819cb5e9cd0638bc951262d945b8a17443a6cad8f408f494c3000dedf699c4d"
+    },
+    {
+      "file": "04_difficulty_error_by_family.png",
+      "caption": "ARC-Challenge and Winogrande have higher error than the family-mean baseline. MT-Bench contains only nine test questions.\nScores estimate historical pool quality deficits; they are not calibrated failure probabilities for current answering models.",
+      "recommended_use": "Report results: shows variation and the two regressions transparently.",
+      "method": "Rendered from recorded metrics; no retraining or invented training losses.",
+      "pixels": [
+        3200,
+        1800
+      ],
+      "sha256": "453b3369f6432fb68bd6d997bf84421194e3fb93c6a761cb5efb13f27ea79f8d"
+    },
+    {
+      "file": "05_linucb_cost_vs_accuracy.png",
+      "caption": "All five runs: the same 2,216 question IDs. Rolling window: 100 questions.\nThe frontier contains runs not beaten on both cost and accuracy by another run in this snapshot. Its connecting line is a guide, not an interpolated routing policy.",
+      "recommended_use": "Main presentation: compares both routers with all fixed baselines.",
+      "source": "results/visuals/comparisons/07_cost_accuracy.png",
+      "method": "Copied existing figure without alteration.",
+      "pixels": [
+        1915,
+        1242
+      ],
+      "sha256": "756b1d9206f8628542a1e078855bee52af75410dcc1292cf6c18284656325e74"
+    },
+    {
+      "file": "06_linucb_accuracy_over_questions.png",
+      "caption": "All five runs: the same 2,216 question IDs. Rolling window: 100 questions.",
+      "recommended_use": "Main presentation: shows online cumulative accuracy.",
+      "source": "results/visuals/comparisons/01_accuracy_cumulative.png",
+      "method": "Copied existing figure without alteration.",
+      "pixels": [
+        1914,
+        1242
+      ],
+      "sha256": "d87d7cf67249fa65e24a862cd98cc0055560058fae1075a2ef9b64c8dc3694f2"
+    },
+    {
+      "file": "07_linucb_reward_over_questions.png",
+      "caption": "All five runs: the same 2,216 question IDs. Rolling window: 100 questions.\nReward = correctness - 0.2 * cost / $0.001.",
+      "recommended_use": "Main presentation: shows the cost-aware learning objective.",
+      "source": "results/visuals/comparisons/05_reward_cumulative.png",
+      "method": "Copied existing figure without alteration.",
+      "pixels": [
+        1914,
+        1242
+      ],
+      "sha256": "40731e6d433b762a68ddb3dad424d23b2681d66c556165c3644db1fdfd9cea17"
+    },
+    {
+      "file": "08_linucb_warm_start_routing.png",
+      "caption": "LinUCB: 30 warm-start questions: all 2,216 questions. Weak (gpt-5-nano): n=10; Intermediate (gpt-4.1-mini): n=2,158; Strong (gpt-5.1): n=48. Shaded region: 30 logged warm-start questions.",
+      "recommended_use": "Main presentation: shows which models the warm-start router learns to call.",
+      "source": "results/visuals/linucb_warm_start/01_routing_selection_share.png",
+      "method": "Copied existing figure without alteration.",
+      "pixels": [
+        1914,
+        1242
+      ],
+      "sha256": "046513e9a17a5f2b66e326481c5f6c14774357d9bba7d6d65fd45f5951d5d276"
+    },
+    {
+      "file": "09_linucb_earlier_routing.png",
+      "caption": "LinUCB: earlier run: all 2,216 questions. Weak (gpt-5-nano): n=2; Intermediate (gpt-4.1-mini): n=2; Strong (gpt-5.1): n=2,212. Initialization phase was not logged.",
+      "recommended_use": "Report comparison: contrasts earlier routing with warm-start routing.",
+      "source": "results/visuals/linucb_earlier/01_routing_selection_share.png",
+      "method": "Copied existing figure without alteration.",
+      "pixels": [
+        1914,
+        1242
+      ],
+      "sha256": "02b3f9193bacb34a69a84b5440f39726dfecdb4b041e4846035bc9862793fa3f"
+    },
+    {
+      "file": "10_linucb_difficulty_vs_called_model.png",
+      "caption": "LinUCB: 30 warm-start questions: 2,186 questions. Excludes the 30 logged warm-start questions; remaining adaptive-selection calls only.\nEach group averages all three pool estimates over the same questions assigned to that called model. Counts are shown; very small groups are descriptive only. Historical difficulty scores are not calibrated failure probabilities.",
+      "recommended_use": "Main presentation: connects predicted difficulty with adaptive model choice.",
+      "source": "results/visuals/linucb_warm_start/07_average_difficulty_by_called_model_post_warm_start.png",
+      "method": "Copied existing figure without alteration.",
+      "pixels": [
+        1913,
+        1242
+      ],
+      "sha256": "01b1527b8b3b5a80376bc9e21a1eb4757c788a195292eaf7ed67248d810b0df3"
+    },
+    {
+      "file": "11_linucb_ucb_score_evolution.png",
+      "caption": "LinUCB: 30 warm-start questions: all 2,216 questions. Weak (gpt-5-nano): n=10; Intermediate (gpt-4.1-mini): n=2,158; Strong (gpt-5.1): n=48.",
+      "recommended_use": "Report methods: illustrates LinUCB decision scores during adaptation.",
+      "source": "results/visuals/linucb_warm_start/05_ucb_scores.png",
+      "method": "Copied existing figure without alteration.",
+      "pixels": [
+        1915,
+        1242
+      ],
+      "sha256": "6232f70ca5b41b4e71cf2cd82b5e890b5fa3022e7c4bb6945a4dc57f31e77935"
+    },
+    {
+      "file": "12_linucb_cost_savings.png",
+      "caption": "All five runs: the same 2,216 question IDs. Rolling window: 100 questions.\nPositive values favor LinUCB. Cost savings = (1 - router cost / baseline cost) * 100; accuracy changes are percentage points. Read both charts together.",
+      "recommended_use": "Report results: compares cost savings against each fixed model.",
+      "source": "results/visuals/comparisons/10_linucb_cost_savings.png",
+      "method": "Copied existing figure without alteration.",
+      "pixels": [
+        1915,
+        1242
+      ],
+      "sha256": "4489ae226aaa1e6a3c29663e26e5168f21051803928d2ee7d27aab59be8214d7"
+    }
+  ],
+  "sources": [
+    {
+      "path": "results/visuals/comparisons/01_accuracy_cumulative.png",
+      "sha256": "d87d7cf67249fa65e24a862cd98cc0055560058fae1075a2ef9b64c8dc3694f2"
+    },
+    {
+      "path": "results/visuals/comparisons/05_reward_cumulative.png",
+      "sha256": "40731e6d433b762a68ddb3dad424d23b2681d66c556165c3644db1fdfd9cea17"
+    },
+    {
+      "path": "results/visuals/comparisons/07_cost_accuracy.png",
+      "sha256": "756b1d9206f8628542a1e078855bee52af75410dcc1292cf6c18284656325e74"
+    },
+    {
+      "path": "results/visuals/comparisons/10_linucb_cost_savings.png",
+      "sha256": "4489ae226aaa1e6a3c29663e26e5168f21051803928d2ee7d27aab59be8214d7"
+    },
+    {
+      "path": "results/visuals/linucb_earlier/01_routing_selection_share.png",
+      "sha256": "02b3f9193bacb34a69a84b5440f39726dfecdb4b041e4846035bc9862793fa3f"
+    },
+    {
+      "path": "results/visuals/linucb_warm_start/01_routing_selection_share.png",
+      "sha256": "046513e9a17a5f2b66e326481c5f6c14774357d9bba7d6d65fd45f5951d5d276"
+    },
+    {
+      "path": "results/visuals/linucb_warm_start/05_ucb_scores.png",
+      "sha256": "6232f70ca5b41b4e71cf2cd82b5e890b5fa3022e7c4bb6945a4dc57f31e77935"
+    },
+    {
+      "path": "results/visuals/linucb_warm_start/07_average_difficulty_by_called_model_post_warm_start.png",
+      "sha256": "01b1527b8b3b5a80376bc9e21a1eb4757c788a195292eaf7ed67248d810b0df3"
+    },
+    {
+      "path": "results/visuals/manifest.json",
+      "sha256": "8780a57b9cbd12273675b10a15d9c092a1ec2b89df2b6dd8f40b6dc08abf7973"
+    },
+    {
+      "path": "results/visuals/sources/difficulty_predictor/candidates/task_model_sqrt_mse/seed_42/training.json",
+      "sha256": "1156b2114f3d09f71b61512d285ef6917c25476c8bccefa45e723ffcc6571fa7"
+    },
+    {
+      "path": "results/visuals/sources/difficulty_predictor/candidates/task_model_sqrt_mse/seed_43/training.json",
+      "sha256": "10eadae4f8a0713cfdcf8a983f282fd9fe67c075acb5ce5830b6269cde733d80"
+    },
+    {
+      "path": "results/visuals/sources/difficulty_predictor/candidates/task_model_sqrt_mse/seed_44/training.json",
+      "sha256": "587ab89b640c1204a249c94e7797808a8fa55aa60dae6b2c2ce4a650b43dc4ed"
+    },
+    {
+      "path": "results/visuals/sources/difficulty_predictor/comparison.json",
+      "sha256": "ba61431950c1f3682eb27367b1fe8107a2f9e2750f63efa1ee78cb578c3f1e02"
+    },
+    {
+      "path": "results/visuals/sources/difficulty_predictor/validation_results.json",
+      "sha256": "c120dfaf45bf5b641ad23cb7577805fee4ab812c60db012c67275a278edb3e03"
+    }
+  ],
+  "scope": "Selected existing LinUCB figures plus predictor charts rendered from saved training/evaluation metrics. No models retrained."
+}

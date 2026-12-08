@@ -1,0 +1,4 @@
+baseline,questions,incomplete_fraction,empty_fraction,mean_reasoning_tokens
+weak,2216,0.4187725631768953,0.33077617328519854,324.101083032491
+intermediate,2216,0.010379061371841155,0.0,0.0
+strong,2216,0.002256317689530686,0.0,0.0

@@ -1,0 +1,4 @@
+selected_arm,called_model,calls,mean_difficulty_weak,mean_difficulty_intermediate,mean_difficulty_strong
+0,Weak (gpt-5-nano),0,,,
+1,Intermediate (gpt-4.1-mini),2148,0.4360094568713761,0.3190223536352953,0.11902419087761583
+2,Strong (gpt-5.1),38,0.6242623757858791,0.48931452089831184,0.26696406593707456

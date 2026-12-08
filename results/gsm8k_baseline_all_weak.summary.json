@@ -1,0 +1,14 @@
+{
+  "baseline": "all_weak",
+  "deployment": "gpt-5-nano",
+  "completed": 2216,
+  "expected": 2216,
+  "complete": true,
+  "correct": 1217,
+  "accuracy": 0.549187725631769,
+  "total_cost_usd": 0.34915205000000005,
+  "mean_latency_seconds": 2.4281515714350212,
+  "mean_reward": 0.5176758077617328,
+  "incomplete_responses": 928,
+  "empty_answers": 733
+}

@@ -1,0 +1,4 @@
+arm,model,calls,accuracy,mean_cost_cents,mean_reward,mean_latency
+0,Weak (gpt-5-nano),2,0.0,0.0182375,-0.036475,3.082799895957578
+1,Intermediate (gpt-4.1-mini),2,0.0,0.03136,-0.06272,2.0
+2,Strong (gpt-5.1),2212,0.8765822784810127,0.13444566003616457,0.6076909584086799,1.1732707676125589

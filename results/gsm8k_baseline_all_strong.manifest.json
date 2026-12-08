@@ -1,0 +1,21 @@
+{
+  "protocol_version": 1,
+  "dataset_sha256": "1aa5832933b28dbbc57cd668ed4a9827bc892e11a20b5235ccd34d54662fe2cf",
+  "grader_sha256": "0f47240f44704b782ea7b4e5c8a85b7117fdbc131a7bc7f4afa74835b3f0ea2a",
+  "model": {
+    "arm": 2,
+    "label": "strong",
+    "deployment": "gpt-5.1",
+    "input_price": 1.375,
+    "output_price": 11.0
+  },
+  "base_url": "https://course-planner-ai-resource.services.ai.azure.com/openai/v1",
+  "api": "responses",
+  "prompt": "unmodified question; no system message",
+  "max_output_tokens": 500,
+  "temperature": "provider default",
+  "reasoning_effort": "provider default",
+  "budget": 0.001,
+  "cost_weight": 0.2,
+  "cost_scope": "answering tokens only; fixed experiment prices; no cached discount"
+}

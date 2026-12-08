@@ -1,0 +1,14 @@
+{
+  "baseline": "all_strong",
+  "deployment": "gpt-5.1",
+  "completed": 2216,
+  "expected": 2216,
+  "complete": true,
+  "correct": 1965,
+  "accuracy": 0.8867328519855595,
+  "total_cost_usd": 2.939091375,
+  "mean_latency_seconds": 1.498845718727437,
+  "mean_reward": 0.6214718975631769,
+  "incomplete_responses": 5,
+  "empty_answers": 0
+}

@@ -1,0 +1,9 @@
+matplotlib>=3.8
+pandas>=2.0
+numpy>=1.24
+pillow>=10.0
+# plot_results imports shared experiment settings from evaluate_baselines.
+openai>=1.0
+python-dotenv>=1.0
+# Offline baseline tests use an HTTP mock transport directly.
+httpx>=0.23

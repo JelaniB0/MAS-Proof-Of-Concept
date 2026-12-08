@@ -1,0 +1,14 @@
+{
+  "baseline": "all_intermediate",
+  "deployment": "gpt-4.1-mini",
+  "completed": 2216,
+  "expected": 2216,
+  "complete": true,
+  "correct": 1789,
+  "accuracy": 0.8073104693140795,
+  "total_cost_usd": 0.6577620000000001,
+  "mean_latency_seconds": 1.8589306058212998,
+  "mean_reward": 0.7479456678700361,
+  "incomplete_responses": 23,
+  "empty_answers": 0
+}

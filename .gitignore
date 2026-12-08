@@ -1,6 +1,13 @@
 .env
 .env.*
 config.local.json
+.venv-research/
+.venv-plots/
+results/*.process.json
+results/*.log
+results/chat-*.json
+results/visuals/*.process.json
+results/visuals/*.log
 .DS_Store
 .venv/
 .venv311/

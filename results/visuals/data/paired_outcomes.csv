@@ -1,0 +1,7 @@
+router,baseline,questions,both_correct,router_only_correct,baseline_only_correct,both_incorrect,accuracy_difference_pp
+linucb_earlier,weak,2216,1150,789,67,210,32.581227436823106
+linucb_earlier,intermediate,2216,1732,207,57,220,6.768953068592058
+linucb_earlier,strong,2216,1882,57,83,194,-1.1732851985559567
+linucb_warm_start,weak,2216,1075,717,142,282,25.94765342960289
+linucb_warm_start,intermediate,2216,1707,85,82,342,0.13537906137184114
+linucb_warm_start,strong,2216,1730,62,235,189,-7.806859205776173
