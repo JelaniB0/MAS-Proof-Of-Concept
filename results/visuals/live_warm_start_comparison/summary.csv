@@ -1,0 +1,25 @@
+Policy,Warm-up questions,Metric,Mean,Sample SD
+Original blended predictor,3,Accuracy (%),81.13718411552347,0.2552732062045334
+Original blended predictor,30,Accuracy (%),79.62996389891698,2.732213465458322
+LLM difficulty scorer,3,Accuracy (%),79.78339350180505,0.5743647139601902
+LLM difficulty scorer,30,Accuracy (%),79.34115523465705,1.4596125934962914
+No predictor,3,Accuracy (%),76.57942238267148,5.488373933397388
+No predictor,30,Accuracy (%),80.81227436823104,0.38608753855969746
+Original blended predictor,3,Mean reward per question,0.5108058043772563,0.0014742266976942172
+Original blended predictor,30,Mean reward per question,0.5026220600180504,0.009710234193884499
+LLM difficulty scorer,3,Mean reward per question,0.361995414034296,0.008868326797436215
+LLM difficulty scorer,30,Mean reward per question,0.36013426895306855,0.005553238734186123
+No predictor,3,Mean reward per question,0.48708994810469314,0.020341924073669578
+No predictor,30,Mean reward per question,0.5064820983754512,0.004350456763452125
+Original blended predictor,3,Tracked cost per run (USD),0.6660543374999892,0.008923740611583178
+Original blended predictor,30,Tracked cost per run (USD),0.65078951499999,0.040584941856857945
+LLM difficulty scorer,3,Tracked cost per run (USD),0.9658181624999859,0.006924290121761379
+LLM difficulty scorer,30,Tracked cost per run (USD),0.960142459999985,0.022648543623924933
+No predictor,3,Tracked cost per run (USD),0.6176086749999903,0.07654466261683257
+No predictor,30,Tracked cost per run (USD),0.6684356699999894,0.004665712791819365
+Original blended predictor,3,Mean answering time (seconds),1.7677463358527135,0.1980324581203881
+Original blended predictor,30,Mean answering time (seconds),1.9494330990808852,0.26912943158065733
+LLM difficulty scorer,3,Mean answering time (seconds),2.422554089619891,0.15922091831426738
+LLM difficulty scorer,30,Mean answering time (seconds),2.375904167168236,0.10247639220025978
+No predictor,3,Mean answering time (seconds),2.4718069512101177,0.08520753379507363
+No predictor,30,Mean answering time (seconds),2.3830986860005643,0.11068256649341872

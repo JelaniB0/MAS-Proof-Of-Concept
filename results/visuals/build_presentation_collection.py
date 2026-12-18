@@ -151,6 +151,47 @@ for source_name, filename, purpose in selections:
     RECORDS.append({"file": filename, "caption": details["caption"], "recommended_use": purpose,
                     "source": source.relative_to(ROOT).as_posix(), "method": "Copied existing figure without alteration."})
 
+live_selections = (
+    ("all_policies_matched/cumulative_accuracy", "accuracy.png"),
+    ("all_policies_matched/cumulative_reward", "reward.png"),
+    ("all_policies_matched/cumulative_cost", "tracked_cost.png"),
+    ("all_policies_matched/cumulative_response_time", "answering_time.png"),
+    ("figures/adaptive_model_share", "adaptive_model_share.png"),
+    ("figures/reward_gap", "llm_reward_gap.png"),
+)
+live_reports = (
+    ("live_ablation_3warm", "routing_3warm", live_selections, "Live routing with 3 warm-up questions."),
+    ("live_ablation", "routing_30warm", live_selections, "Live routing with 30 warm-up questions."),
+    ("live_warm_start_comparison", "routing_warmup_comparison",
+     tuple((f"figures/{name}", f"{name}.png") for name in (
+         "accuracy", "reward", "tracked_cost", "answering_time", "accuracy_by_policy_and_order",
+         "all_policy_cost_accuracy", "cumulative_reward_gap_3warm", "cumulative_reward_gap_30warm",
+     )) + tuple((f"model_selection/{mode}_{warm}warm", f"model_share_{mode}_{warm}warm.png")
+                for mode in ("original", "llm", "none") for warm in (3, 30)),
+     "Live comparison of 3 and 30 warm-up questions."),
+)
+current_reports = []
+for directory, destination, selected, purpose in live_reports:
+    source_manifest = VISUALS / directory / "manifest.json"
+    if not source_manifest.is_file():
+        continue
+    live_manifest = read(source_manifest)
+    if live_manifest["matched_orders"] != list(range(1, 6)):
+        continue
+    current_reports.append(destination)
+    SOURCES.add(source_manifest)
+    (OUT / destination).mkdir(parents=True, exist_ok=True)
+    for source_name, filename in selected:
+        folder, name = source_name.split("/")
+        details = next(f for f in live_manifest["figures"] if f["folder"] == folder and f["name"] == name)
+        source = VISUALS / directory / (source_name + ".png")
+        target = OUT / destination / filename
+        SOURCES.add(source)
+        shutil.copy2(source, target)
+        RECORDS.append({"file": target.relative_to(OUT).as_posix(), "caption": details["caption"],
+                        "recommended_use": purpose, "source": source.relative_to(ROOT).as_posix(),
+                        "method": "Copied from the matched live evaluation."})
+
 for record in RECORDS:
     path = OUT / record["file"]
     with Image.open(path) as im:
@@ -164,21 +205,21 @@ manifest = {
     "figures": RECORDS,
     "sources": [{"path": path.relative_to(ROOT).as_posix(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
                 for path in sorted(SOURCES)],
-    "scope": "Selected existing LinUCB figures plus predictor charts rendered from saved training/evaluation metrics. No models retrained.",
+    "scope": "Current live routing, earlier routing pilot, and saved predictor training/evaluation metrics.",
 }
 (OUT / "source_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 lines = [
-    "PRESENTATION / REPORT FIGURE SELECTION", "", "12 separate PNG images, arranged in suggested reading order.",
-    "Difficulty predictor: 01-04. LinUCB: 05-12.", "",
-    "For a short presentation, start with 01, 03, 05, 07, 08 and 10.",
-    "For a fuller report, include 02, 04, 06, 09, 11 and 12 as well.", "",
+    "PRESENTATION / REPORT FIGURE SELECTION", "",
+    "Difficulty predictor: numbered figures 01-04. Earlier routing pilot: numbered figures 05-12.",
+    *(["Current live routing: " + ", ".join(current_reports) + ".",
+       "The live routing folders use the revised reward and matched question orders 1-5."] if current_reports else []), "",
     "SCOPE AND INTERPRETATION",
     "Predictor: frozen MPNet + three MLP heads, main all-RouterBench checkpoint; separate RAG model omitted.",
     "Training curves show recorded validation error during training, since training loss was not saved.",
-    "LinUCB: completed earlier and 30-question warm-start runs, matched on 2,216 question IDs.",
+    "Earlier routing pilot: two blended runs with cost weight 0.2.",
     "The LinUCB pool excludes predictor fitting but includes predictor validation questions; it is not the official GSM8K test set.",
     "These are exploratory results. Reward = correctness - cost_weight * cost / budget.",
-    "Costs use recorded experiment prices and cover answering tokens only; predictor overhead is excluded.",
+    "The pilot tracks answering costs. Live captions state when the LLM scoring cost is included.",
     "Historical predictor pools differ from the three current Azure answering models.",
     "Routing and reward curves are descriptive online results; they do not establish causality or regret bounds.", "",
     "FIGURES", "",
@@ -187,6 +228,7 @@ for record in RECORDS:
     lines.extend([record["file"], record["recommended_use"], record["caption"], ""])
 lines.extend(["REPRODUCE", "See ../README.md for environment setup and input descriptions.",
               "From the repository root, with the plotting environment activated:",
+              "python -m BAMAS.research.plot_results --live-ablation --warm-start both",
               "python -m BAMAS.research.plot_results",
               "python results/visuals/build_presentation_collection.py", "",
               "Source paths, hashes and image dimensions are recorded in source_manifest.json."])

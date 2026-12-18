@@ -1,9 +1,52 @@
 # Evaluation graphs and reproduction
 
 This collection contains saved difficulty-predictor and LinUCB evaluation
-figures, their input data, and the scripts used to generate them. Plotting uses
-recorded results and runs locally without API credentials, model downloads,
-or retraining.
+figures, summary tables, and the scripts used to generate them. Browse the
+checked-in PNGs below, or open [the gallery](index.html) in a local browser for
+the full reports and editable SVGs.
+
+## Live policy figures
+
+The live evaluation compares three LinUCB routers (blended difficulty,
+LLM-estimated difficulty, and no predictor) against always selecting GPT-5 Nano,
+GPT-4.1 Mini, or GPT-5.1. Each warm-up length uses Orders 1–5 of the same 2,216
+GSM8K questions.
+
+| Figure | 3-question warm-up | 30-question warm-up |
+| --- | --- | --- |
+| Cumulative accuracy | [PNG](live_ablation_3warm/all_policies_matched/cumulative_accuracy.png) | [PNG](live_ablation/all_policies_matched/cumulative_accuracy.png) |
+| Cumulative mean reward | [PNG](live_ablation_3warm/all_policies_matched/cumulative_reward.png) | [PNG](live_ablation/all_policies_matched/cumulative_reward.png) |
+| Cumulative tracked cost | [PNG](live_ablation_3warm/all_policies_matched/cumulative_cost.png) | [PNG](live_ablation/all_policies_matched/cumulative_cost.png) |
+| Cumulative mean answering time | [PNG](live_ablation_3warm/all_policies_matched/cumulative_response_time.png) | [PNG](live_ablation/all_policies_matched/cumulative_response_time.png) |
+| Cumulative reward gap vs. fixed GPT-4.1 Mini | [PNG](live_warm_start_comparison/figures/cumulative_reward_gap_3warm.png) | [PNG](live_warm_start_comparison/figures/cumulative_reward_gap_30warm.png) |
+| Full six-policy report and summary table | [Gallery](live_ablation_3warm/all_policies_matched/index.html) | [Gallery](live_ablation/all_policies_matched/index.html) |
+
+The [accuracy heatmap](live_warm_start_comparison/figures/accuracy_by_policy_and_order.png)
+shows final accuracy by policy and order under both warm-up lengths. The
+[cost–accuracy scatter](live_warm_start_comparison/figures/all_policy_cost_accuracy.png)
+shows the full-run trade-off. The [warm-up comparison gallery](live_warm_start_comparison/index.html)
+also includes four paired charts for the three adaptive routers. Each connector
+joins the same question order across warm-up lengths.
+
+| Cumulative answering-model share | 3-question warm-up | 30-question warm-up |
+| --- | --- | --- |
+| Blended predictor | [PNG](live_warm_start_comparison/model_selection/original_3warm.png) | [PNG](live_warm_start_comparison/model_selection/original_30warm.png) |
+| LLM difficulty scorer | [PNG](live_warm_start_comparison/model_selection/llm_3warm.png) | [PNG](live_warm_start_comparison/model_selection/llm_30warm.png) |
+| No predictor | [PNG](live_warm_start_comparison/model_selection/none_3warm.png) | [PNG](live_warm_start_comparison/model_selection/none_30warm.png) |
+
+Accuracy, reward, and answering time are running averages. Tracked cost is a
+running total. The reward-gap graphs sum per-question reward differences from
+the fixed GPT-4.1 Mini policy. Bands show one sample standard deviation across
+orders. Fixed policies reuse the same recorded answers across orders, so each
+has the same full-run totals. The model-share plots include forced warm-up
+answers and show the proportion of answering calls made by each model so far.
+
+Live reward is correctness minus tracked cost divided by `$0.001`. Tracked
+cost includes the LLM scoring call where applicable. The blended logs record
+answering cost only, and the response-time comparison covers answering calls.
+The main index labels the earlier pilot separately because it used a 0.2 cost
+weight. The 30-question gallery also links to saved offline replay figures,
+which use a shared answer for each question–model pair.
 
 ## Setup
 
@@ -41,33 +84,62 @@ from the baseline runner; plotting does not call the API or read credentials.
 
 ## Generate the graphs
 
-First, regenerate the full LinUCB and baseline gallery:
+The published figures and summary tables are ready to browse. Regenerating the
+live figures requires the saved input files below. Plotting makes no API calls.
+
+- Under `results/updated_reward_results/remote_live/`, place the `results-live/`
+  (30-question) and `results-live-3warm/` (3-question) exports. Each contains
+  `results.csv` and `summary.json` in `run{order}_{warm}warm_{context}_live/`,
+  for Orders 1–5 and contexts `llm` and `none`.
+- Place `run_5_linucb_3warm.csv` and `run_5_linucb_30warm.csv` in
+  `results/updated_reward_results/randomized_runs/run5_random_order_5/`.
+  The branch already has the question orders, the fixed baselines, and the
+  blended results for Orders 1–4. The additional per-question run files are
+  separate from the published charts and derived summary tables.
+
+Regenerate both galleries and their paired comparison from the repository root.
+Use `--warm-start 3` or `--warm-start 30` to refresh just one gallery.
 
 ```sh
-python -m BAMAS.research.plot_results
+python -m BAMAS.research.plot_results --live-ablation --warm-start both
 ```
 
-Then regenerate the 12 selected presentation/report figures, including the four
-difficulty-predictor figures:
+To refresh the main index and the earlier pilot graphs, run
+`python -m BAMAS.research.plot_results`. To rebuild the presentation PNGs from
+the saved gallery plots and predictor metrics, run:
 
 ```sh
 python results/visuals/build_presentation_collection.py
 ```
 
-Run these commands in that order. The second script copies selected LinUCB
-figures from the gallery and renders predictor figures from the saved metrics
-in `results/visuals/sources/difficulty_predictor/`.
+The collection copies the selected current routing figures into `routing_3warm`,
+`routing_30warm`, and `routing_warmup_comparison` under
+`presentation_report_selection/`. It also renders predictor figures from the
+saved metrics in `results/visuals/sources/difficulty_predictor/`.
 
 Open `results/visuals/index.html` locally to browse the full gallery.
-`presentation_report_selection/` contains the numbered PNG selection and a
-`README.txt` describing each figure. Figures are already checked in, so they can
-also be viewed directly without installing Python.
+`presentation_report_selection/` contains the current routing selection in the
+folders above and the numbered PNGs for the predictor and earlier pilot. Its
+`README.txt` describes the figures.
 
 The gallery exports each graph as PNG and editable SVG. The presentation
 collection exports PNG. `manifest.json` and
 `presentation_report_selection/source_manifest.json` record source hashes,
 captions, and provenance. New exports update timestamps; output hashes can
 also differ across plotting-library versions and platforms.
+
+To regenerate the optional offline replay report, the plotter reads existing
+replay exports under `results/updated_reward_results/context_ablations/warm_start_comparison/`.
+
+## Visualization code
+
+| Module | Responsibility |
+| --- | --- |
+| [plot_results.py](../../BAMAS/research/plot_results.py) | Plotting CLI, earlier pilot plots, and shared export settings |
+| [plot_live_ablation.py](../../BAMAS/research/plot_live_ablation.py) | Live input validation, run summaries, router curves, and HTML gallery |
+| [plot_ablation_reports.py](../../BAMAS/research/plot_ablation_reports.py) | Fixed baselines, six-policy comparisons, and optional offline replay plots |
+| [plot_live_warm_start.py](../../BAMAS/research/plot_live_warm_start.py) | Paired warm-up charts, selection shares, reward gaps, accuracy heatmap, and cost–accuracy scatter |
+| [build_presentation_collection.py](build_presentation_collection.py) | Presentation PNG selection and provenance manifest |
 
 ## Included files
 

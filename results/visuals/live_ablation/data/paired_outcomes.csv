@@ -1,0 +1,21 @@
+condition,order,assignment,questions,both_correct,condition_only_correct,control_only_correct,both_wrong
+original,1,same answering model,2215,1695,79,91,350
+original,1,different answering model,1,0,0,1,0
+llm,1,same answering model,2182,1701,74,70,337
+llm,1,different answering model,34,2,1,14,17
+original,2,same answering model,2173,1685,74,76,338
+original,2,different answering model,43,18,14,5,6
+llm,2,same answering model,1802,1383,78,60,281
+llm,2,different answering model,414,216,25,125,48
+original,3,same answering model,2212,1713,89,68,342
+original,3,different answering model,4,0,0,2,2
+llm,3,same answering model,2182,1677,81,85,339
+llm,3,different answering model,34,1,0,20,13
+original,4,same answering model,1375,1035,51,72,217
+original,4,different answering model,841,511,61,181,88
+llm,4,same answering model,2191,1702,72,85,332
+llm,4,different answering model,25,2,0,10,13
+original,5,same answering model,2212,1729,68,70,345
+original,5,different answering model,4,1,0,1,2
+llm,5,same answering model,2176,1700,74,79,323
+llm,5,different answering model,40,2,0,20,18

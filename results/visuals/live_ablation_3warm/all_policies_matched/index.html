@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Three routers and three fixed-model baselines</title><style>body{font:16px/1.55 system-ui;color:#0f172a;background:#f1f5f9;margin:0}main{max-width:1000px;margin:auto;padding:24px}section,.panel{background:white;padding:18px 24px;margin:18px 0;border:1px solid #dbe4ee;border-radius:10px}table{border-collapse:collapse;width:100%}th,td{padding:7px 12px;text-align:left;border-bottom:1px solid #dbe4ee}img{width:100%;display:block}a{color:#1d4ed8}.scroll{overflow-x:auto}</style><main><h1>Three routers and three fixed-model baselines</h1><p><a href="../index.html">Live comparison gallery</a></p><p>The routers use a 3-question warm-up. Every policy uses the same shared orders (1, 2, 3, 4, 5). The fixed models use saved live answers for the same question IDs. The table and legends show full-run mean ± sample SD across orders. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded. The LLM scorer’s tracked cost includes answering and scoring. Cumulative plots show running averages for accuracy, reward, and answering time and the running total for cost. The response-time chart covers the answering call. Timing methods are described under the chart. <a href="../all_policies/index.html">View all available orders</a></p><div class="panel scroll"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Orders</th>
+      <th>Accuracy (%)</th>
+      <th>Reward per question</th>
+      <th>Tracked cost per run (USD)</th>
+      <th>Answering time (seconds)</th>
+    </tr>
+    <tr>
+      <th>Policy</th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Original blended predictor</th>
+      <td>5</td>
+      <td>78.76% ± 4.81 pp</td>
+      <td>0.503 ± 0.019</td>
+      <td>0.632 ± 0.065</td>
+      <td>2.01 ± 0.55</td>
+    </tr>
+    <tr>
+      <th>LLM difficulty scorer</th>
+      <td>5</td>
+      <td>78.11% ± 4.98 pp</td>
+      <td>0.360 ± 0.019</td>
+      <td>0.934 ± 0.069</td>
+      <td>2.59 ± 0.16</td>
+    </tr>
+    <tr>
+      <th>No predictor</th>
+      <td>5</td>
+      <td>74.36% ± 10.91 pp</td>
+      <td>0.483 ± 0.049</td>
+      <td>0.578 ± 0.134</td>
+      <td>2.55 ± 0.12</td>
+    </tr>
+    <tr>
+      <th>Always GPT-5 Nano</th>
+      <td>5</td>
+      <td>54.92% ± 0.00 pp</td>
+      <td>0.392 ± 0.000</td>
+      <td>0.349 ± 0.000</td>
+      <td>2.43 ± 0.00</td>
+    </tr>
+    <tr>
+      <th>Always GPT-4.1 Mini</th>
+      <td>5</td>
+      <td>80.73% ± 0.00 pp</td>
+      <td>0.510 ± 0.000</td>
+      <td>0.658 ± 0.000</td>
+      <td>1.86 ± 0.00</td>
+    </tr>
+    <tr>
+      <th>Always GPT-5.1</th>
+      <td>5</td>
+      <td>88.67% ± 0.00 pp</td>
+      <td>-0.440 ± 0.000</td>
+      <td>2.939 ± 0.000</td>
+      <td>1.50 ± 0.00</td>
+    </tr>
+  </tbody>
+</table><p><a href="means.csv">Full-run means and standard deviations CSV</a></p></div><section><h2>Cumulative mean reward</h2><a href="cumulative_reward.png"><img src="cumulative_reward.png" alt="Cumulative mean reward" loading="lazy"></a><p>Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows ±1 SD across orders. Dashed lines show fixed models. Gray marks the routers’ 3 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.</p><a href="cumulative_reward.svg">Editable SVG</a></section><section><h2>Cumulative accuracy</h2><a href="cumulative_accuracy.png"><img src="cumulative_accuracy.png" alt="Cumulative accuracy" loading="lazy"></a><p>Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows ±1 SD across orders. Dashed lines show fixed models. Gray marks the routers’ 3 warm-up questions.</p><a href="cumulative_accuracy.svg">Editable SVG</a></section><section><h2>Cumulative tracked cost</h2><a href="cumulative_cost.png"><img src="cumulative_cost.png" alt="Cumulative tracked cost" loading="lazy"></a><p>Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows ±1 SD across orders. Dashed lines show fixed models. Gray marks the routers’ 3 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.</p><a href="cumulative_cost.svg">Editable SVG</a></section><section><h2>Cumulative mean answering time</h2><a href="cumulative_response_time.png"><img src="cumulative_response_time.png" alt="Cumulative mean answering time" loading="lazy"></a><p>Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows ±1 SD across orders. Dashed lines show fixed models. Gray marks the routers’ 3 warm-up questions. Timing covers the answering call. The two live ablations use client wall time. Historical logs use provider timestamps when available and client wall time otherwise.</p><a href="cumulative_response_time.svg">Editable SVG</a></section><section><h2>Mean reward</h2><a href="rolling_reward.png"><img src="rolling_reward.png" alt="Mean reward" loading="lazy"></a><p>Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows ±1 SD across orders for routers. Dashed lines show fixed models. Gray marks the routers’ 3 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.</p><a href="rolling_reward.svg">Editable SVG</a></section><section><h2>Answer accuracy</h2><a href="rolling_accuracy.png"><img src="rolling_accuracy.png" alt="Answer accuracy" loading="lazy"></a><p>Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows ±1 SD across orders for routers. Dashed lines show fixed models. Gray marks the routers’ 3 warm-up questions.</p><a href="rolling_accuracy.svg">Editable SVG</a></section><section><h2>Tracked cost</h2><a href="rolling_cost.png"><img src="rolling_cost.png" alt="Tracked cost" loading="lazy"></a><p>Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows ±1 SD across orders for routers. Dashed lines show fixed models. Gray marks the routers’ 3 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.</p><a href="rolling_cost.svg">Editable SVG</a></section><section><h2>Answering response time</h2><a href="rolling_response_time.png"><img src="rolling_response_time.png" alt="Answering response time" loading="lazy"></a><p>Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows ±1 SD across orders for routers. Dashed lines show fixed models. Gray marks the routers’ 3 warm-up questions. Timing covers the answering call. The two live ablations use client wall time. Historical logs use provider timestamps when available and client wall time otherwise.</p><a href="rolling_response_time.svg">Editable SVG</a></section></main></html>

@@ -1,18 +1,16 @@
 PRESENTATION / REPORT FIGURE SELECTION
 
-12 separate PNG images, arranged in suggested reading order.
-Difficulty predictor: 01-04. LinUCB: 05-12.
-
-For a short presentation, start with 01, 03, 05, 07, 08 and 10.
-For a fuller report, include 02, 04, 06, 09, 11 and 12 as well.
+Difficulty predictor: numbered figures 01-04. Earlier routing pilot: numbered figures 05-12.
+Current live routing: routing_3warm, routing_30warm, routing_warmup_comparison.
+The live routing folders use the revised reward and matched question orders 1-5.
 
 SCOPE AND INTERPRETATION
 Predictor: frozen MPNet + three MLP heads, main all-RouterBench checkpoint; separate RAG model omitted.
 Training curves show recorded validation error during training, since training loss was not saved.
-LinUCB: completed earlier and 30-question warm-start runs, matched on 2,216 question IDs.
+Earlier routing pilot: two blended runs with cost weight 0.2.
 The LinUCB pool excludes predictor fitting but includes predictor validation questions; it is not the official GSM8K test set.
 These are exploratory results. Reward = correctness - cost_weight * cost / budget.
-Costs use recorded experiment prices and cover answering tokens only; predictor overhead is excluded.
+The pilot tracks answering costs. Live captions state when the LLM scoring cost is included.
 Historical predictor pools differ from the three current Azure answering models.
 Routing and reward curves are descriptive online results; they do not establish causality or regret bounds.
 
@@ -74,9 +72,114 @@ Report results: compares cost savings against each fixed model.
 All five runs: the same 2,216 question IDs. Rolling window: 100 questions.
 Positive values favor LinUCB. Cost savings = (1 - router cost / baseline cost) * 100; accuracy changes are percentage points. Read both charts together.
 
+routing_3warm/accuracy.png
+Live routing with 3 warm-up questions.
+Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows ±1 SD across orders. Dashed lines show fixed models. Gray marks the routers’ 3 warm-up questions.
+
+routing_3warm/reward.png
+Live routing with 3 warm-up questions.
+Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows ±1 SD across orders. Dashed lines show fixed models. Gray marks the routers’ 3 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.
+
+routing_3warm/tracked_cost.png
+Live routing with 3 warm-up questions.
+Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows ±1 SD across orders. Dashed lines show fixed models. Gray marks the routers’ 3 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.
+
+routing_3warm/answering_time.png
+Live routing with 3 warm-up questions.
+Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows ±1 SD across orders. Dashed lines show fixed models. Gray marks the routers’ 3 warm-up questions. Timing covers the answering call. The two live ablations use client wall time. Historical logs use provider timestamps when available and client wall time otherwise.
+
+routing_3warm/adaptive_model_share.png
+Live routing with 3 warm-up questions.
+Mean selection share on shared orders 1, 2, 3, 4, 5, with 2,213 adaptive choices per condition and order. The 3 forced warm-up choices are excluded.
+
+routing_3warm/llm_reward_gap.png
+Live routing with 3 warm-up questions.
+For each order, the two bars add to the diamond. Answering outcomes include correctness and answering cost. The scorer penalty is the additional API cost divided by the reward budget.
+
+routing_30warm/accuracy.png
+Live routing with 30 warm-up questions.
+Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows ±1 SD across orders. Dashed lines show fixed models. Gray marks the routers’ 30 warm-up questions.
+
+routing_30warm/reward.png
+Live routing with 30 warm-up questions.
+Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows ±1 SD across orders. Dashed lines show fixed models. Gray marks the routers’ 30 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.
+
+routing_30warm/tracked_cost.png
+Live routing with 30 warm-up questions.
+Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows ±1 SD across orders. Dashed lines show fixed models. Gray marks the routers’ 30 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.
+
+routing_30warm/answering_time.png
+Live routing with 30 warm-up questions.
+Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows ±1 SD across orders. Dashed lines show fixed models. Gray marks the routers’ 30 warm-up questions. Timing covers the answering call. The two live ablations use client wall time. Historical logs use provider timestamps when available and client wall time otherwise.
+
+routing_30warm/adaptive_model_share.png
+Live routing with 30 warm-up questions.
+Mean selection share on shared orders 1, 2, 3, 4, 5, with 2,186 adaptive choices per condition and order. The 30 forced warm-up choices are excluded.
+
+routing_30warm/llm_reward_gap.png
+Live routing with 30 warm-up questions.
+For each order, the two bars add to the diamond. Answering outcomes include correctness and answering cost. The scorer penalty is the additional API cost divided by the reward budget.
+
+routing_warmup_comparison/accuracy.png
+Live comparison of 3 and 30 warm-up questions.
+Each line connects results for the same order. Diamonds and whiskers show the mean ± sample SD across orders. Both lengths use fresh answering calls.
+
+routing_warmup_comparison/reward.png
+Live comparison of 3 and 30 warm-up questions.
+Each line connects results for the same order. Diamonds and whiskers show the mean ± sample SD across orders. Both lengths use fresh answering calls. LLM scoring is included. The blended condition records answering cost only.
+
+routing_warmup_comparison/tracked_cost.png
+Live comparison of 3 and 30 warm-up questions.
+Each line connects results for the same order. Diamonds and whiskers show the mean ± sample SD across orders. Both lengths use fresh answering calls. LLM scoring is included. The blended condition records answering cost only.
+
+routing_warmup_comparison/answering_time.png
+Live comparison of 3 and 30 warm-up questions.
+Each line connects results for the same order. Diamonds and whiskers show the mean ± sample SD across orders. Both lengths use fresh answering calls. This timing covers the answering call; historical and newer runs can use different clocks.
+
+routing_warmup_comparison/accuracy_by_policy_and_order.png
+Live comparison of 3 and 30 warm-up questions.
+Cells show full-run accuracy. Color shows the percentage-point difference versus always using GPT-4.1 Mini. The fixed baselines reuse the same answers across orders. Router cells use each run’s observed answers.
+
+routing_warmup_comparison/all_policy_cost_accuracy.png
+Live comparison of 3 and 30 warm-up questions.
+Points show full-run means for Orders 1–5. Whiskers show ±1 sample SD in cost and accuracy. Each fixed model appears once because both warm-up reports reuse its recorded answers. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.
+
+routing_warmup_comparison/cumulative_reward_gap_3warm.png
+Live comparison of 3 and 30 warm-up questions.
+At each question, we subtract the reward from always using GPT-4.1 Mini and add the difference to the running total. Positive values favor the policy. Lines average Orders 1–5, with bands showing ±1 sample SD. Gray marks warm-up. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.
+
+routing_warmup_comparison/cumulative_reward_gap_30warm.png
+Live comparison of 3 and 30 warm-up questions.
+At each question, we subtract the reward from always using GPT-4.1 Mini and add the difference to the running total. Positive values favor the policy. Lines average Orders 1–5, with bands showing ±1 sample SD. Gray marks warm-up. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.
+
+routing_warmup_comparison/model_share_original_3warm.png
+Live comparison of 3 and 30 warm-up questions.
+Each band shows a model’s share of answering calls through that question, averaged across Orders 1–5. The dashed line marks the end of warm-up. Legend percentages show the final shares.
+
+routing_warmup_comparison/model_share_original_30warm.png
+Live comparison of 3 and 30 warm-up questions.
+Each band shows a model’s share of answering calls through that question, averaged across Orders 1–5. The dashed line marks the end of warm-up. Legend percentages show the final shares.
+
+routing_warmup_comparison/model_share_llm_3warm.png
+Live comparison of 3 and 30 warm-up questions.
+Each band shows a model’s share of answering calls through that question, averaged across Orders 1–5. The dashed line marks the end of warm-up. Legend percentages show the final shares.
+
+routing_warmup_comparison/model_share_llm_30warm.png
+Live comparison of 3 and 30 warm-up questions.
+Each band shows a model’s share of answering calls through that question, averaged across Orders 1–5. The dashed line marks the end of warm-up. Legend percentages show the final shares.
+
+routing_warmup_comparison/model_share_none_3warm.png
+Live comparison of 3 and 30 warm-up questions.
+Each band shows a model’s share of answering calls through that question, averaged across Orders 1–5. The dashed line marks the end of warm-up. Legend percentages show the final shares.
+
+routing_warmup_comparison/model_share_none_30warm.png
+Live comparison of 3 and 30 warm-up questions.
+Each band shows a model’s share of answering calls through that question, averaged across Orders 1–5. The dashed line marks the end of warm-up. Legend percentages show the final shares.
+
 REPRODUCE
 See ../README.md for environment setup and input descriptions.
 From the repository root, with the plotting environment activated:
+python -m BAMAS.research.plot_results --live-ablation --warm-start both
 python -m BAMAS.research.plot_results
 python results/visuals/build_presentation_collection.py
 

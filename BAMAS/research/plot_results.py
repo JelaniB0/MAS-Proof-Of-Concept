@@ -104,8 +104,9 @@ def metrics(frame):
 
 
 class Gallery:
-    def __init__(self, output, common_n, window):
+    def __init__(self, output, common_n, window, figure_tag=None):
         self.output, self.common_n, self.window = output, common_n, window
+        self.figure_tag = figure_tag
         self.figures = []
 
     def save(self, fig, folder, name, title, caption, layout=None):
@@ -119,7 +120,9 @@ class Gallery:
         wrapped = "\n".join(textwrap.fill(part, 110, break_long_words=False)
                             for part in caption.splitlines())
         footer_height = (.32 + .16 * len(wrapped.splitlines())) / fig.get_figheight()
-        fig.tight_layout(rect=(0, footer_height, 1, .99), pad=1.8)
+        if self.figure_tag:
+            fig.text(.04, .975, self.figure_tag, fontsize=10, weight="bold", color="#334155", va="top")
+        fig.tight_layout(rect=(0, footer_height, 1, .94 if self.figure_tag else .99), pad=1.8)
         fig.text(.04, .025, wrapped, fontsize=8.5, color="#64748b", va="bottom")
         for extension in ("png", "svg"):
             target = destination / f"{name}.{extension}"
@@ -556,12 +559,24 @@ def write_index(gallery, frames, matched, metadata):
                            f'<p>{html.escape(figure["caption"])}</p><a href="{prefix}.png">PNG</a> · '
                            f'<a href="{prefix}.svg">SVG (editable vector)</a></article>')
         sections.append(f'<section id="{folder}"><h2>{label}</h2>{"".join(figures)}</section>')
+    current_reports = (
+        ("live_ablation_3warm", "Live results with 3 warm-up questions"),
+        ("live_ablation", "Live results with 30 warm-up questions"),
+        ("live_warm_start_comparison", "Live comparison of both warm-up lengths"),
+    )
+    live_links = "".join(f'<li><a href="{folder}/index.html">{label}</a></li>'
+                         for folder, label in current_reports if (gallery.output / folder / "index.html").is_file())
     page = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>GSM8K evaluation visuals</title>
 <style>body{font:16px/1.6 system-ui,sans-serif;color:#172033;background:#f1f5f9;margin:0}main{max-width:1280px;margin:auto;padding:36px 22px}h1{font-size:38px;margin-bottom:8px}h2{margin-top:50px}h3{margin-top:0}a{color:#1d4ed8}nav{display:flex;gap:20px;flex-wrap:wrap}.note{background:#fff7ed;border-left:5px solid #ea580c;padding:18px 24px;margin:24px 0}article,.panel{background:white;padding:24px;border-radius:12px;margin:22px 0;box-shadow:0 2px 8px #0f172a0a}img{width:100%;height:auto}article p,.muted{color:#64748b;font-size:14px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;border-bottom:1px solid #e2e8f0;padding:12px 8px}.scroll{overflow:auto}code{background:#e2e8f0;padding:2px 5px;border-radius:3px}</style></head><body><main>
-<h1>GSM8K evaluation visuals</h1><p>Three fixed-model baselines and two blended-difficulty LinUCB runs.</p>
-<nav><a href="#comparisons">Comparisons</a><a href="#linucb_earlier">Earlier LinUCB</a><a href="#linucb_warm_start">Warm-start LinUCB</a><a href="manifest.json">Snapshot manifest</a></nav>
+<h1>GSM8K evaluation visuals</h1>
 """
+    if live_links:
+        page += f'<section class="panel"><h2 style="margin-top:0">Completed live evaluation</h2><ul>{live_links}</ul></section>'
+    page += ('<h2>Earlier routing pilot</h2><p>Three fixed-model baselines and two blended LinUCB runs. '
+             'The pilot used a cost weight of 0.2.</p>'
+             '<nav><a href="#comparisons">Pilot comparisons</a><a href="#linucb_earlier">Earlier LinUCB</a>'
+             '<a href="#linucb_warm_start">Warm-start LinUCB</a><a href="manifest.json">Pilot snapshot manifest</a></nav>')
     partial = gallery.common_n < 2216
     page += (f'<div class="note"><strong>{"Partial baseline snapshot" if partial else "All runs complete"}</strong><br>'
              f'Comparison graphs use the same {gallery.common_n:,} question IDs in every run. '
@@ -686,14 +701,39 @@ def build_visuals(input_dir, output_dir, window=100):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input-dir", type=Path, default=ROOT / "results")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "results/visuals")
+    parser.add_argument("--input-dir", type=Path)
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--live-ablation", action="store_true", help="Plot the live difficulty-context comparison.")
+    parser.add_argument("--warm-start", choices=("3", "30", "both"), help="Warm-up length for --live-ablation (default: 30).")
     parser.add_argument("--window", type=int, default=100)
     parser.add_argument("--watch", action="store_true", help="Refresh while baseline CSVs are growing; stop once all are complete")
     parser.add_argument("--refresh-seconds", type=int, default=120)
     args = parser.parse_args()
     if args.window < 1 or args.refresh_seconds < 10:
         parser.error("window must be positive and refresh-seconds must be at least 10")
+    if args.live_ablation:
+        if args.watch:
+            parser.error("--live-ablation requires completed result files")
+        from .plot_live_ablation import build_live_visuals, live_gallery_name
+
+        study = args.input_dir or ROOT / "results/updated_reward_results"
+        visuals = ROOT / "results/visuals"
+        if args.warm_start == "both":
+            from .plot_live_warm_start import build_warm_start_comparison
+
+            visuals = args.output_dir or visuals
+            for warm_start in (3, 30):
+                build_live_visuals(study, visuals / live_gallery_name(warm_start), args.window, warm_start, linked_galleries=True)
+            build_warm_start_comparison(visuals, study)
+        else:
+            warm_start = int(args.warm_start or 30)
+            build_live_visuals(study, args.output_dir or visuals / live_gallery_name(warm_start),
+                               args.window, warm_start)
+        return
+    if args.warm_start is not None:
+        parser.error("--warm-start requires --live-ablation")
+    args.input_dir = args.input_dir or ROOT / "results"
+    args.output_dir = args.output_dir or ROOT / "results/visuals"
     while True:
         signature = tuple((args.input_dir / run[1]).stat().st_mtime_ns for run in RUNS.values())
         metadata = build_visuals(args.input_dir, args.output_dir, args.window)

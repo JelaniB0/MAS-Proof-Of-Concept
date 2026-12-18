@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Cost by warm-up length</title><style>body{font:16px/1.55 system-ui;color:#0f172a;background:#f1f5f9;margin:0}main{max-width:1000px;margin:auto;padding:24px}section,.panel{background:white;padding:18px 24px;margin:18px 0;border:1px solid #dbe4ee;border-radius:10px}table{border-collapse:collapse;width:100%}th,td{padding:7px 12px;text-align:left;border-bottom:1px solid #dbe4ee}img{width:100%;display:block}a{color:#1d4ed8}.scroll{overflow-x:auto}</style><main><h1>Cost by warm-up length</h1><p><a href="../index.html">Live comparison gallery</a></p><p>All six configurations use offline replay on shared orders 1, 2, 3, 4, 5. Each uses the same saved answer outcomes per model and question, plus its predictor’s saved scores. The LLM scorer incurs its recorded token cost in the replay reward. The live ablations are reported in their own galleries.</p><div class="panel scroll"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Condition</th>
+      <th>Warm-up questions</th>
+      <th>Answering (USD)</th>
+      <th>LLM scoring (USD)</th>
+      <th>Tracked total (USD)</th>
+      <th>Accuracy (%)</th>
+      <th>Mean reward</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Original blended predictor</td>
+      <td>3</td>
+      <td>0.6294</td>
+      <td>Unrecorded</td>
+      <td>0.6294</td>
+      <td>78.9350</td>
+      <td>0.5053</td>
+    </tr>
+    <tr>
+      <td>No predictor</td>
+      <td>3</td>
+      <td>0.6566</td>
+      <td>0.0000</td>
+      <td>0.6566</td>
+      <td>80.5325</td>
+      <td>0.5090</td>
+    </tr>
+    <tr>
+      <td>LLM difficulty scorer</td>
+      <td>3</td>
+      <td>0.6112</td>
+      <td>0.3104</td>
+      <td>0.9216</td>
+      <td>76.7960</td>
+      <td>0.3521</td>
+    </tr>
+    <tr>
+      <td>Original blended predictor</td>
+      <td>30</td>
+      <td>0.6400</td>
+      <td>Unrecorded</td>
+      <td>0.6400</td>
+      <td>78.9260</td>
+      <td>0.5005</td>
+    </tr>
+    <tr>
+      <td>No predictor</td>
+      <td>30</td>
+      <td>0.6033</td>
+      <td>0.0000</td>
+      <td>0.6033</td>
+      <td>75.3069</td>
+      <td>0.4808</td>
+    </tr>
+    <tr>
+      <td>LLM difficulty scorer</td>
+      <td>30</td>
+      <td>0.6187</td>
+      <td>0.3104</td>
+      <td>0.9290</td>
+      <td>77.0307</td>
+      <td>0.3511</td>
+    </tr>
+  </tbody>
+</table><p><a href="per_order.csv">Per-order replay results</a></p></div><section><h2>Cumulative cost with 3 warm-up questions</h2><a href="cumulative_cost_3warm.png"><img src="cumulative_cost_3warm.png" alt="Cumulative cost with 3 warm-up questions" loading="lazy"></a><p>Offline replay on shared orders 1, 2, 3, 4, 5. Bands show one sample SD across orders. Gray marks the warm-up. The LLM line includes the recorded scorer cost. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.</p><a href="cumulative_cost_3warm.svg">Editable SVG</a></section><section><h2>Tracked cost with 3 warm-up questions (replay)</h2><a href="rolling_cost_3warm.png"><img src="rolling_cost_3warm.png" alt="Tracked cost with 3 warm-up questions (replay)" loading="lazy"></a><p>Offline replay on shared orders 1, 2, 3, 4, 5. Bands show one sample SD across orders. Gray marks the warm-up. The LLM line includes the recorded scorer cost. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.</p><a href="rolling_cost_3warm.svg">Editable SVG</a></section><section><h2>Cumulative cost with 30 warm-up questions</h2><a href="cumulative_cost_30warm.png"><img src="cumulative_cost_30warm.png" alt="Cumulative cost with 30 warm-up questions" loading="lazy"></a><p>Offline replay on shared orders 1, 2, 3, 4, 5. Bands show one sample SD across orders. Gray marks the warm-up. The LLM line includes the recorded scorer cost. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.</p><a href="cumulative_cost_30warm.svg">Editable SVG</a></section><section><h2>Tracked cost with 30 warm-up questions (replay)</h2><a href="rolling_cost_30warm.png"><img src="rolling_cost_30warm.png" alt="Tracked cost with 30 warm-up questions (replay)" loading="lazy"></a><p>Offline replay on shared orders 1, 2, 3, 4, 5. Bands show one sample SD across orders. Gray marks the warm-up. The LLM line includes the recorded scorer cost. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.</p><a href="rolling_cost_30warm.svg">Editable SVG</a></section><section><h2>Tracked cost with 3 vs 30 warm-up questions</h2><a href="total_cost_by_warm_up.png"><img src="total_cost_by_warm_up.png" alt="Tracked cost with 3 vs 30 warm-up questions" loading="lazy"></a><p>Offline replay averages across orders 1, 2, 3, 4, 5. Every policy reuses the same saved answer for each question and model. The LLM bars include recorded scoring charges. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.</p><a href="total_cost_by_warm_up.svg">Editable SVG</a></section></main></html>

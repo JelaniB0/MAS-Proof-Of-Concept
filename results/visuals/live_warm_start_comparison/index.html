@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>3 vs 30 warm-up questions</title><style>body{font:16px/1.55 system-ui;color:#0f172a;background:#f1f5f9;margin:0}main{max-width:1000px;margin:auto;padding:24px}section,.panel{background:white;padding:18px 24px;margin:18px 0;border:1px solid #dbe4ee;border-radius:10px}table{border-collapse:collapse;width:100%}th,td{padding:7px 12px;text-align:left;border-bottom:1px solid #dbe4ee}img{width:100%;display:block}a{color:#1d4ed8}.scroll{overflow-x:auto}</style><main><h1>3 vs 30 warm-up questions</h1><p>Each order reuses the same 2,216 GSM8K questions. Sample SD describes variation across order runs. The cumulative reward-gap charts, accuracy heatmap, and cost–accuracy scatter include all six policies. The paired charts compare the three adaptive routers across both live warm-up lengths. <a href="../live_ablation_3warm/index.html">3-question gallery</a> · <a href="../live_ablation/index.html">30-question gallery</a> · <a href="#model-selection">Cumulative model selection</a></p><div class="panel scroll"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Warm-up questions</th>
+      <th>3</th>
+      <th>30</th>
+    </tr>
+    <tr>
+      <th>Policy</th>
+      <th>Metric</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th rowspan="4" valign="top">LLM difficulty scorer</th>
+      <th>Accuracy (%)</th>
+      <td>79.783 ± 0.574</td>
+      <td>79.341 ± 1.460</td>
+    </tr>
+    <tr>
+      <th>Mean answering time (seconds)</th>
+      <td>2.423 ± 0.159</td>
+      <td>2.376 ± 0.102</td>
+    </tr>
+    <tr>
+      <th>Mean reward per question</th>
+      <td>0.362 ± 0.009</td>
+      <td>0.360 ± 0.006</td>
+    </tr>
+    <tr>
+      <th>Tracked cost per run (USD)</th>
+      <td>0.966 ± 0.007</td>
+      <td>0.960 ± 0.023</td>
+    </tr>
+    <tr>
+      <th rowspan="4" valign="top">No predictor</th>
+      <th>Accuracy (%)</th>
+      <td>76.579 ± 5.488</td>
+      <td>80.812 ± 0.386</td>
+    </tr>
+    <tr>
+      <th>Mean answering time (seconds)</th>
+      <td>2.472 ± 0.085</td>
+      <td>2.383 ± 0.111</td>
+    </tr>
+    <tr>
+      <th>Mean reward per question</th>
+      <td>0.487 ± 0.020</td>
+      <td>0.506 ± 0.004</td>
+    </tr>
+    <tr>
+      <th>Tracked cost per run (USD)</th>
+      <td>0.618 ± 0.077</td>
+      <td>0.668 ± 0.005</td>
+    </tr>
+    <tr>
+      <th rowspan="4" valign="top">Original blended predictor</th>
+      <th>Accuracy (%)</th>
+      <td>81.137 ± 0.255</td>
+      <td>79.630 ± 2.732</td>
+    </tr>
+    <tr>
+      <th>Mean answering time (seconds)</th>
+      <td>1.768 ± 0.198</td>
+      <td>1.949 ± 0.269</td>
+    </tr>
+    <tr>
+      <th>Mean reward per question</th>
+      <td>0.511 ± 0.001</td>
+      <td>0.503 ± 0.010</td>
+    </tr>
+    <tr>
+      <th>Tracked cost per run (USD)</th>
+      <td>0.666 ± 0.009</td>
+      <td>0.651 ± 0.041</td>
+    </tr>
+  </tbody>
+</table><p><a href="summary.csv">Summary statistics</a> · <a href="paired_orders.csv">Paired results by order</a></p></div><style>.share-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.share-grid section{padding:12px;margin:0}.share-grid h2{font-size:1rem}@media(max-width:680px){.share-grid{grid-template-columns:1fr}}</style><h2 id="model-selection">Cumulative model-selection share</h2><p>Charts count answering calls, including warm-up. The GPT-4.1 Mini scoring call in the LLM condition is separate. Each fixed baseline always selects the same model.</p><div class="share-grid"><section><h2>Original blended predictor · 3-question warm-up</h2><a href="model_selection/original_3warm.png"><img src="model_selection/original_3warm.png" alt="Original blended predictor · 3-question warm-up" loading="lazy"></a><p>Each band shows a model’s share of answering calls through that question, averaged across Orders 1–5. The dashed line marks the end of warm-up. Legend percentages show the final shares.</p><a href="model_selection/original_3warm.svg">Editable SVG</a></section><section><h2>Original blended predictor · 30-question warm-up</h2><a href="model_selection/original_30warm.png"><img src="model_selection/original_30warm.png" alt="Original blended predictor · 30-question warm-up" loading="lazy"></a><p>Each band shows a model’s share of answering calls through that question, averaged across Orders 1–5. The dashed line marks the end of warm-up. Legend percentages show the final shares.</p><a href="model_selection/original_30warm.svg">Editable SVG</a></section><section><h2>LLM difficulty scorer · 3-question warm-up</h2><a href="model_selection/llm_3warm.png"><img src="model_selection/llm_3warm.png" alt="LLM difficulty scorer · 3-question warm-up" loading="lazy"></a><p>Each band shows a model’s share of answering calls through that question, averaged across Orders 1–5. The dashed line marks the end of warm-up. Legend percentages show the final shares.</p><a href="model_selection/llm_3warm.svg">Editable SVG</a></section><section><h2>LLM difficulty scorer · 30-question warm-up</h2><a href="model_selection/llm_30warm.png"><img src="model_selection/llm_30warm.png" alt="LLM difficulty scorer · 30-question warm-up" loading="lazy"></a><p>Each band shows a model’s share of answering calls through that question, averaged across Orders 1–5. The dashed line marks the end of warm-up. Legend percentages show the final shares.</p><a href="model_selection/llm_30warm.svg">Editable SVG</a></section><section><h2>No predictor · 3-question warm-up</h2><a href="model_selection/none_3warm.png"><img src="model_selection/none_3warm.png" alt="No predictor · 3-question warm-up" loading="lazy"></a><p>Each band shows a model’s share of answering calls through that question, averaged across Orders 1–5. The dashed line marks the end of warm-up. Legend percentages show the final shares.</p><a href="model_selection/none_3warm.svg">Editable SVG</a></section><section><h2>No predictor · 30-question warm-up</h2><a href="model_selection/none_30warm.png"><img src="model_selection/none_30warm.png" alt="No predictor · 30-question warm-up" loading="lazy"></a><p>Each band shows a model’s share of answering calls through that question, averaged across Orders 1–5. The dashed line marks the end of warm-up. Legend percentages show the final shares.</p><a href="model_selection/none_30warm.svg">Editable SVG</a></section></div><section><h2>Reward gap vs Mini (3-question warm-up)</h2><a href="figures/cumulative_reward_gap_3warm.png"><img src="figures/cumulative_reward_gap_3warm.png" alt="Reward gap vs Mini (3-question warm-up)" loading="lazy"></a><p>At each question, we subtract the reward from always using GPT-4.1 Mini and add the difference to the running total. Positive values favor the policy. Lines average Orders 1–5, with bands showing ±1 sample SD. Gray marks warm-up. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.</p><a href="figures/cumulative_reward_gap_3warm.svg">Editable SVG</a></section><section><h2>Reward gap vs Mini (30-question warm-up)</h2><a href="figures/cumulative_reward_gap_30warm.png"><img src="figures/cumulative_reward_gap_30warm.png" alt="Reward gap vs Mini (30-question warm-up)" loading="lazy"></a><p>At each question, we subtract the reward from always using GPT-4.1 Mini and add the difference to the running total. Positive values favor the policy. Lines average Orders 1–5, with bands showing ±1 sample SD. Gray marks warm-up. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.</p><a href="figures/cumulative_reward_gap_30warm.svg">Editable SVG</a></section><section><h2>Accuracy by policy and question order</h2><a href="figures/accuracy_by_policy_and_order.png"><img src="figures/accuracy_by_policy_and_order.png" alt="Accuracy by policy and question order" loading="lazy"></a><p>Cells show full-run accuracy. Color shows the percentage-point difference versus always using GPT-4.1 Mini. The fixed baselines reuse the same answers across orders. Router cells use each run’s observed answers.</p><a href="figures/accuracy_by_policy_and_order.svg">Editable SVG</a></section><section><h2>Accuracy versus tracked cost for all six policies</h2><a href="figures/all_policy_cost_accuracy.png"><img src="figures/all_policy_cost_accuracy.png" alt="Accuracy versus tracked cost for all six policies" loading="lazy"></a><p>Points show full-run means for Orders 1–5. Whiskers show ±1 sample SD in cost and accuracy. Each fixed model appears once because both warm-up reports reuse its recorded answers. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.</p><a href="figures/all_policy_cost_accuracy.svg">Editable SVG</a></section><section><h2>Accuracy by warm-up length</h2><a href="figures/accuracy.png"><img src="figures/accuracy.png" alt="Accuracy by warm-up length" loading="lazy"></a><p>Each line connects results for the same order. Diamonds and whiskers show the mean ± sample SD across orders. Both lengths use fresh answering calls.</p><a href="figures/accuracy.svg">Editable SVG</a></section><section><h2>Reward by warm-up length</h2><a href="figures/reward.png"><img src="figures/reward.png" alt="Reward by warm-up length" loading="lazy"></a><p>Each line connects results for the same order. Diamonds and whiskers show the mean ± sample SD across orders. Both lengths use fresh answering calls. LLM scoring is included. The blended condition records answering cost only.</p><a href="figures/reward.svg">Editable SVG</a></section><section><h2>Tracked cost by warm-up length</h2><a href="figures/tracked_cost.png"><img src="figures/tracked_cost.png" alt="Tracked cost by warm-up length" loading="lazy"></a><p>Each line connects results for the same order. Diamonds and whiskers show the mean ± sample SD across orders. Both lengths use fresh answering calls. LLM scoring is included. The blended condition records answering cost only.</p><a href="figures/tracked_cost.svg">Editable SVG</a></section><section><h2>Answering time by warm-up length</h2><a href="figures/answering_time.png"><img src="figures/answering_time.png" alt="Answering time by warm-up length" loading="lazy"></a><p>Each line connects results for the same order. Diamonds and whiskers show the mean ± sample SD across orders. Both lengths use fresh answering calls. This timing covers the answering call; historical and newer runs can use different clocks.</p><a href="figures/answering_time.svg">Editable SVG</a></section></main></html>

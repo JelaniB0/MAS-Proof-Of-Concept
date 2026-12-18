@@ -1,0 +1,607 @@
+{
+  "questions_per_order": 2216,
+  "warm_start": 30,
+  "matched_orders": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "rolling_window": 100,
+  "sources": {
+    "original/1": {
+      "path": "randomized_runs/run1_original_order/gsm8k_conditionB_updatedReward_30warmstart.csv",
+      "sha256": "9ef0aa407b0ebbb2a2c5f31ff1f395cce3a9075ebdc2832b62186e51c0468c32"
+    },
+    "llm/1": {
+      "path": "remote_live/results-live/run1_30warm_llm_live/results.csv",
+      "sha256": "dc8901650dea86a19c27c9b8829bb28e2e292fa326cafa993f9a1a5d2e0a2871"
+    },
+    "none/1": {
+      "path": "remote_live/results-live/run1_30warm_none_live/results.csv",
+      "sha256": "ff9c3d01e9813c9bc3b608f8e22ce0a3b135aff70b53f0df69c19c897d66935c"
+    },
+    "original/2": {
+      "path": "randomized_runs/run2_random_order_2/run_2_linucb_30warm.csv",
+      "sha256": "b373c1b37cce1c574788542260dc938ca8ebfc02c87991fc775167e9cfa971f5"
+    },
+    "llm/2": {
+      "path": "remote_live/results-live/run2_30warm_llm_live/results.csv",
+      "sha256": "b53566fabf475ee9f4fce264ffc0bf5460d1dad7ddf5c440fc36a4b094d51949"
+    },
+    "none/2": {
+      "path": "remote_live/results-live/run2_30warm_none_live/results.csv",
+      "sha256": "d4666a615c02eef44b00232f52719f2edf18b73fb1560eac595697fc1f1469e4"
+    },
+    "original/3": {
+      "path": "randomized_runs/run3_random_order_3/run_3_linucb_30warm.csv",
+      "sha256": "fafe177511cbcba641c314c2246f17bc58113c1e9c97fa5b399d867f1b1603f3"
+    },
+    "llm/3": {
+      "path": "remote_live/results-live/run3_30warm_llm_live/results.csv",
+      "sha256": "8e19c88503549451077c6585bec7dc55b757b0eb67c8797746303cc6e9ab5a12"
+    },
+    "none/3": {
+      "path": "remote_live/results-live/run3_30warm_none_live/results.csv",
+      "sha256": "3d9eaa8464d59b4117a3a1d9d03a4880fee4e2a89477c95b9facf49f0dc7f4c9"
+    },
+    "original/4": {
+      "path": "randomized_runs/run_4_random_order_4/run_4_linucb_30warm.csv",
+      "sha256": "0c70a8303c65038628a6dd1fa4eee9b6b396ba889f755b448bc4deaf43f7bb0f"
+    },
+    "llm/4": {
+      "path": "remote_live/results-live/run4_30warm_llm_live/results.csv",
+      "sha256": "25118a94e98f6bcdbb5c30c1cf4459a9730d77c50efa6aa19bdbb7e7f76dab51"
+    },
+    "none/4": {
+      "path": "remote_live/results-live/run4_30warm_none_live/results.csv",
+      "sha256": "9783b6f7c67ddcb5fe18b490f2f9bb06b2c45fb24291389f56f6cd5e74ba458b"
+    },
+    "original/5": {
+      "path": "randomized_runs/run5_random_order_5/run_5_linucb_30warm.csv",
+      "sha256": "e1dd7e471655b0c52b26636ab9cb041c247ce3120055d2ac917c333547cd2ae5"
+    },
+    "llm/5": {
+      "path": "remote_live/results-live/run5_30warm_llm_live/results.csv",
+      "sha256": "227868d3eb7d125717a1316efcb3a5d31cf59ff17f1b130ddfeb1d2ac0d00e2e"
+    },
+    "none/5": {
+      "path": "remote_live/results-live/run5_30warm_none_live/results.csv",
+      "sha256": "7798b2c7e1b8ef0cf5fbe4451817d4c9ee61d76d3a82e164e2387522bc0262eb"
+    },
+    "baseline/weak/1": {
+      "path": "randomized_runs/run1_original_order/gsm8k_baseline_all_weak_updatedReward.csv",
+      "sha256": "e2b11f22f329d050425fd2790b9b9dd0b034dfa3b3ad2d4bb32aa92626ed9a02"
+    },
+    "baseline/intermediate/1": {
+      "path": "randomized_runs/run1_original_order/gsm8k_baseline_all_intermediate_updatedReward.csv",
+      "sha256": "6e89702f8a582b3fd128aacb9119f24d27f35f9cea06286e98ff18719af5138a"
+    },
+    "baseline/strong/1": {
+      "path": "randomized_runs/run1_original_order/gsm8k_baseline_all_strong_updatedReward.csv",
+      "sha256": "13f511c97af52fe506f3b5219de3468197925669a80eb2432e9c499804806f11"
+    },
+    "baseline/weak/2": {
+      "path": "randomized_runs/run2_random_order_2/run_2_baseline_weak.csv",
+      "sha256": "bff035e8e9e25bf5a0d07714680167a475aba87a6a0510ba73e6c6280d519c23"
+    },
+    "baseline/intermediate/2": {
+      "path": "randomized_runs/run2_random_order_2/run_2_baseline_intermediate.csv",
+      "sha256": "58f5abe4c76fe5301daa37f631ea9b717619677ee745a3fc4a32bce2106d31a4"
+    },
+    "baseline/strong/2": {
+      "path": "randomized_runs/run2_random_order_2/run_2_baseline_strong.csv",
+      "sha256": "18c1a5593931159a8ae02e6f25f8dada3f8736a92246f30e6a0c0a6b866cb44d"
+    },
+    "baseline/weak/3": {
+      "path": "randomized_runs/run3_random_order_3/run_3_baseline_weak.csv",
+      "sha256": "add37bc79acb9e130b58d3e3c635dbb7379e2086ee2b1c416d55a8936b38825b"
+    },
+    "baseline/intermediate/3": {
+      "path": "randomized_runs/run3_random_order_3/run_3_baseline_intermediate.csv",
+      "sha256": "89acd8f85210c25344df76471c2c5d07fd1ce3634f2f47ab18c9f0ec310c827e"
+    },
+    "baseline/strong/3": {
+      "path": "randomized_runs/run3_random_order_3/run_3_baseline_strong.csv",
+      "sha256": "32e361903f7f9b1266fbf6dae221be1313189788baeacff9aff7c134e4eff063"
+    },
+    "baseline/weak/4": {
+      "path": "randomized_runs/run_4_random_order_4/run_4_baseline_weak.csv",
+      "sha256": "5e217ba7bf61c58bb39b06c6bc3f3aed86694d7c71469fd99c83088926ff0d8c"
+    },
+    "baseline/intermediate/4": {
+      "path": "randomized_runs/run_4_random_order_4/run_4_baseline_intermediate.csv",
+      "sha256": "d43c81e172d7d654e47effcaa1d3206cc00ca78d634073c069347b3f69e05853"
+    },
+    "baseline/strong/4": {
+      "path": "randomized_runs/run_4_random_order_4/run_4_baseline_strong.csv",
+      "sha256": "04f8bb4150324c11554271abedfadc0eec69aac8a45a602cc09defdad3018f71"
+    },
+    "baseline/weak/5": {
+      "path": "randomized_runs/run5_random_order_5/run_5_baseline_weak.csv",
+      "sha256": "edd99ae4b3db6c9d9a4925d12620dc1807dd45932d4394d2d201ecd04132b612"
+    },
+    "baseline/intermediate/5": {
+      "path": "randomized_runs/run5_random_order_5/run_5_baseline_intermediate.csv",
+      "sha256": "0488a7284ec0026e96b6c6fdb65bd3a578a9587923048b65299161044f6bdeaf"
+    },
+    "baseline/strong/5": {
+      "path": "randomized_runs/run5_random_order_5/run_5_baseline_strong.csv",
+      "sha256": "372077e5766e66525dd825dcb7f9fd1749665dd5c8b4d572811b652842f7458e"
+    },
+    "replay/3/summary": {
+      "path": "context_ablations/warm_start_comparison/all_orders_3warm_all_comparison.csv",
+      "sha256": "e250f9a65c4c0b68ed7ffd32b0125d4ad2f9f92b68eb19132ef9813c4d46d72b"
+    },
+    "replay/3/original/1": {
+      "path": "context_ablations/warm_start_comparison/run1_3warm_blended_replay/results.csv",
+      "sha256": "4fb8c2f327b7a92e903b63307a47c84b86dae8f6f43a4ebcc4952c4e47972cee"
+    },
+    "replay/3/original/2": {
+      "path": "context_ablations/warm_start_comparison/run2_3warm_blended_replay/results.csv",
+      "sha256": "cf8e8090d4a2889c6ab0bde8310abe003fe6c988173c1c1a479dae67d0d9b9c3"
+    },
+    "replay/3/original/3": {
+      "path": "context_ablations/warm_start_comparison/run3_3warm_blended_replay/results.csv",
+      "sha256": "6e35014360f755cf9effb352ef5ffb0757c281ee121d3813ebec9e5db46b72ce"
+    },
+    "replay/3/original/4": {
+      "path": "context_ablations/warm_start_comparison/run4_3warm_blended_replay/results.csv",
+      "sha256": "a9cdb5bfbe9166fc92b80f942a70d4637a755d7a9d0a36e91779b7e543889eb2"
+    },
+    "replay/3/original/5": {
+      "path": "context_ablations/warm_start_comparison/run5_3warm_blended_replay/results.csv",
+      "sha256": "f565eacceb8958a575148c65e45ff58ff656939b8ccb84af46252e6e88a6f8fd"
+    },
+    "replay/3/llm/1": {
+      "path": "context_ablations/warm_start_comparison/run1_3warm_llm_replay_cached/results.csv",
+      "sha256": "db48acead7084945f5780bc51ce04827137529b1ef0f873abd19e959c92c32a4"
+    },
+    "replay/3/llm/2": {
+      "path": "context_ablations/warm_start_comparison/run2_3warm_llm_replay_cached/results.csv",
+      "sha256": "157065bf7c842fdca465e97528186556118ee98971cc216341db54da2ce7e6ab"
+    },
+    "replay/3/llm/3": {
+      "path": "context_ablations/warm_start_comparison/run3_3warm_llm_replay_cached/results.csv",
+      "sha256": "66fa8bcacce62aa1b11e4474808b46548e2a1c1e3297b0c9f0f6e85b177fd0ff"
+    },
+    "replay/3/llm/4": {
+      "path": "context_ablations/warm_start_comparison/run4_3warm_llm_replay_cached/results.csv",
+      "sha256": "4747c00850570851e668121d50a07f2fe095b8c2e9aa7abbcd1cd8d485c1a5ba"
+    },
+    "replay/3/llm/5": {
+      "path": "context_ablations/warm_start_comparison/run5_3warm_llm_replay_cached/results.csv",
+      "sha256": "eac909b9ce0fa78f84f8be05538710b01dbb8f63e507cbe49e39f9907c27e876"
+    },
+    "replay/3/none/1": {
+      "path": "context_ablations/warm_start_comparison/run1_3warm_none_replay/results.csv",
+      "sha256": "59a9a3db6be7e76af73bdc39bbec00bb0b7ab96e2269d33a12058d35d902601a"
+    },
+    "replay/3/none/2": {
+      "path": "context_ablations/warm_start_comparison/run2_3warm_none_replay/results.csv",
+      "sha256": "77ee5019425ae8868cab6366551f9d4ddc7e552f2c69b5f9ddf95403ae245b16"
+    },
+    "replay/3/none/3": {
+      "path": "context_ablations/warm_start_comparison/run3_3warm_none_replay/results.csv",
+      "sha256": "f749784b1897ad4fbc6015682a2f84036cbda46632cf5f91cff0d4e1b54d46a5"
+    },
+    "replay/3/none/4": {
+      "path": "context_ablations/warm_start_comparison/run4_3warm_none_replay/results.csv",
+      "sha256": "71607d4c2b46f677be78b3e42aa7034300e6c5123b867567b99209358d2a3e6d"
+    },
+    "replay/3/none/5": {
+      "path": "context_ablations/warm_start_comparison/run5_3warm_none_replay/results.csv",
+      "sha256": "dd9ab9554e3a53398dfe1f5a998385dc68259be10546b2a4772de3051f0e03e1"
+    },
+    "replay/30/summary": {
+      "path": "context_ablations/warm_start_comparison/all_orders_30warm_all_comparison.csv",
+      "sha256": "d40adb8576c7eab2ea01a3e6e3ab3a4ed4f6ee9e43e8297c28a12896c9d55518"
+    },
+    "replay/30/original/1": {
+      "path": "context_ablations/warm_start_comparison/run1_30warm_blended_replay/results.csv",
+      "sha256": "7524533098a4100efb9df110882a890a1cdfcc904813bc12cb8cb1ffe4d7e7e1"
+    },
+    "replay/30/original/2": {
+      "path": "context_ablations/warm_start_comparison/run2_30warm_blended_replay/results.csv",
+      "sha256": "0698c0cf130739771280532f77ec2802a823870143abdeef8a187bb31b089402"
+    },
+    "replay/30/original/3": {
+      "path": "context_ablations/warm_start_comparison/run3_30warm_blended_replay/results.csv",
+      "sha256": "89cccaa249e7e1abc4de8dbdc3bf3cca301b58fe3201e34fcdf5b4d07db22e65"
+    },
+    "replay/30/original/4": {
+      "path": "context_ablations/warm_start_comparison/run4_30warm_blended_replay/results.csv",
+      "sha256": "4c10a772a6eb6ee8278de706e375cdb54d4973d046532ce38a02e08581ba9254"
+    },
+    "replay/30/original/5": {
+      "path": "context_ablations/warm_start_comparison/run5_30warm_blended_replay/results.csv",
+      "sha256": "05d966f3b7a61afed6c2db6884100df3a7de961e764d92d626efc74d1ea8aa8e"
+    },
+    "replay/30/llm/1": {
+      "path": "context_ablations/warm_start_comparison/run1_30warm_llm_replay_cached/results.csv",
+      "sha256": "c60713cae882594fa1252005d557b586b7935c874396221531c04ea128c9d1a8"
+    },
+    "replay/30/llm/2": {
+      "path": "context_ablations/warm_start_comparison/run2_30warm_llm_replay_cached/results.csv",
+      "sha256": "67d92eed9f08185d2f3d2f8089663daa49dc79ec9a4b26d804e501d8b241af05"
+    },
+    "replay/30/llm/3": {
+      "path": "context_ablations/warm_start_comparison/run3_30warm_llm_replay_cached/results.csv",
+      "sha256": "d6e3b24322659ff016f8d596f4e36ab2c33e360446cc89ff23ab4101107a6a46"
+    },
+    "replay/30/llm/4": {
+      "path": "context_ablations/warm_start_comparison/run4_30warm_llm_replay_cached/results.csv",
+      "sha256": "b71a6b8c1f5c05a9321b88b590738bc3ab6ae1bc9d3f79e30b58bc50bd8fae24"
+    },
+    "replay/30/llm/5": {
+      "path": "context_ablations/warm_start_comparison/run5_30warm_llm_replay_cached/results.csv",
+      "sha256": "16e9a37ac7b7a05b2ea9add19a1191a1037feaa753e0da846e81062539e4e950"
+    },
+    "replay/30/none/1": {
+      "path": "context_ablations/warm_start_comparison/run1_30warm_none_replay/results.csv",
+      "sha256": "ffb8c34672333f644236489778a74b3a88a0befd2128501bc6c99cdb569c05a9"
+    },
+    "replay/30/none/2": {
+      "path": "context_ablations/warm_start_comparison/run2_30warm_none_replay/results.csv",
+      "sha256": "456035c03cfae17500a08c7bbdf3fa70ba082cea834b8b57269a3cae649d8827"
+    },
+    "replay/30/none/3": {
+      "path": "context_ablations/warm_start_comparison/run3_30warm_none_replay/results.csv",
+      "sha256": "6c50f4871aa02d01eef61fe57ae45c4952e028b6594afdd139f55ba5e727993d"
+    },
+    "replay/30/none/4": {
+      "path": "context_ablations/warm_start_comparison/run4_30warm_none_replay/results.csv",
+      "sha256": "1aff02fd9f5a2089c53201ddb7f69b810b4fcd7c8da6e52917cccff4d7b468df"
+    },
+    "replay/30/none/5": {
+      "path": "context_ablations/warm_start_comparison/run5_30warm_none_replay/results.csv",
+      "sha256": "b2c551eb3c113c1bfe31c8656e98c1d9f3d0cb3f03fb591fde864b22c5337673"
+    }
+  },
+  "figures": [
+    {
+      "folder": "figures",
+      "name": "accuracy_pct",
+      "title": "Accuracy across question orders",
+      "caption": "Lines connect the same order. Diamonds show mean \u00b1 one sample SD for shared orders 1, 2, 3, 4, 5. Open circles mark additional live orders.\nEach order reuses the same 2,216 GSM8K questions. Sample SD describes variation across order runs.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "figures",
+      "name": "mean_reward",
+      "title": "Mean reward across question orders",
+      "caption": "Lines connect the same order. Diamonds show mean \u00b1 one sample SD for shared orders 1, 2, 3, 4, 5. Open circles mark additional live orders. The recorded original reward charges answering cost only.\nEach order reuses the same 2,216 GSM8K questions. Sample SD describes variation across order runs.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "figures",
+      "name": "cost_accuracy",
+      "title": "Accuracy versus tracked cost",
+      "caption": "Every dot is one complete order. Live LLM costs include answering and scoring. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "figures",
+      "name": "reward_gap",
+      "title": "What drove the LLM scorer\u2019s reward gap?",
+      "caption": "For each order, the two bars add to the diamond. Answering outcomes include correctness and answering cost. The scorer penalty is the additional API cost divided by the reward budget.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "figures",
+      "name": "adaptive_model_share",
+      "title": "Which model did LinUCB pick after warm-up?",
+      "caption": "Mean selection share on shared orders 1, 2, 3, 4, 5, with 2,186 adaptive choices per condition and order. The 30 forced warm-up choices are excluded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "figures",
+      "name": "nano_routing_by_order",
+      "title": "GPT-5 Nano selections by question order",
+      "caption": "Each cell shows the fraction and count of 2,186 adaptive calls assigned to GPT-5 Nano. The 30 forced warm-up choices are excluded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "figures",
+      "name": "rolling_reward",
+      "title": "How reward evolved during routing",
+      "caption": "Curves average shared orders 1, 2, 3, 4, 5. Bands show one sample SD across orders. Gray marks the warm-up. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "figures",
+      "name": "rolling_accuracy",
+      "title": "How accuracy evolved during routing",
+      "caption": "Curves average recent answer correctness on shared orders 1, 2, 3, 4, 5. Bands show one sample SD across orders. Gray marks the 30 warm-up questions.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "figures",
+      "name": "cumulative_accuracy",
+      "title": "Cumulative answer accuracy",
+      "caption": "Curves average shared orders 1, 2, 3, 4, 5. Bands show one sample SD across orders. Gray marks the warm-up.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "figures",
+      "name": "cumulative_reward",
+      "title": "Cumulative mean reward",
+      "caption": "Curves average shared orders 1, 2, 3, 4, 5. Bands show one sample SD across orders. Gray marks the warm-up. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "figures",
+      "name": "cumulative_cost",
+      "title": "Cumulative tracked cost",
+      "caption": "Curves average shared orders 1, 2, 3, 4, 5. Bands show one sample SD across orders. Gray marks the warm-up. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "figures",
+      "name": "cumulative_response_time",
+      "title": "Cumulative mean answering time",
+      "caption": "Curves average shared orders 1, 2, 3, 4, 5. Bands show one sample SD across orders. Gray marks the warm-up. Timing covers answering calls. Historical logs and recent live runs use different timing methods.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "figures",
+      "name": "rolling_cost",
+      "title": "How tracked cost evolved during routing",
+      "caption": "Curves average shared orders 1, 2, 3, 4, 5. Bands show one sample SD across orders. Gray marks the warm-up. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "none_baselines",
+      "name": "cumulative_reward",
+      "title": "Correctness\u2013cost reward over the run",
+      "caption": "Five matched question orders. The router used fresh answers and a 30-question warm-up; the fixed models use saved live answers on the same IDs. Bands show one sample SD across orders. Gray marks the router\u2019s warm-up.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "none_baselines",
+      "name": "cumulative_total_tracked_cost_usd",
+      "title": "Tracked cost over the run",
+      "caption": "Five matched question orders. The router used fresh answers and a 30-question warm-up; the fixed models use saved live answers on the same IDs. Bands show one sample SD across orders. Gray marks the router\u2019s warm-up.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "none_baselines",
+      "name": "cumulative_correctness",
+      "title": "Answer accuracy over the run",
+      "caption": "Five matched question orders. The router used fresh answers and a 30-question warm-up; the fixed models use saved live answers on the same IDs. Bands show one sample SD across orders. Gray marks the router\u2019s warm-up.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "none_baselines",
+      "name": "cumulative_answering_seconds",
+      "title": "Answering time over the run",
+      "caption": "Five matched question orders. The router used fresh answers and a 30-question warm-up; the fixed models use saved live answers on the same IDs. Bands show one sample SD across orders. Gray marks the router\u2019s warm-up. Timing covers answering calls. Historical and newer runs can use different timing methods.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "none_baselines",
+      "name": "cumulative_model_share",
+      "title": "Cumulative model-selection share",
+      "caption": "The router\u2019s selection share over all questions answered so far, averaged across five orders. Gray marks its 30 warm-up questions.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "none_baselines",
+      "name": "rolling_model_share",
+      "title": "Rolling model-selection share",
+      "caption": "The router\u2019s selection share over the last 100 questions, averaged across five orders. Gray marks its 30 warm-up questions.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "llm_baselines",
+      "name": "cumulative_reward",
+      "title": "Correctness\u2013cost reward over the run",
+      "caption": "Five matched question orders. The router used fresh answers and a 30-question warm-up; the fixed models use saved live answers on the same IDs. Bands show one sample SD across orders. Gray marks the router\u2019s warm-up.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "llm_baselines",
+      "name": "cumulative_total_tracked_cost_usd",
+      "title": "Tracked cost over the run",
+      "caption": "Five matched question orders. The router used fresh answers and a 30-question warm-up; the fixed models use saved live answers on the same IDs. Bands show one sample SD across orders. Gray marks the router\u2019s warm-up.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "llm_baselines",
+      "name": "cumulative_correctness",
+      "title": "Answer accuracy over the run",
+      "caption": "Five matched question orders. The router used fresh answers and a 30-question warm-up; the fixed models use saved live answers on the same IDs. Bands show one sample SD across orders. Gray marks the router\u2019s warm-up.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "llm_baselines",
+      "name": "cumulative_answering_seconds",
+      "title": "Answering time over the run",
+      "caption": "Five matched question orders. The router used fresh answers and a 30-question warm-up; the fixed models use saved live answers on the same IDs. Bands show one sample SD across orders. Gray marks the router\u2019s warm-up. Timing covers answering calls. Historical and newer runs can use different timing methods.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "llm_baselines",
+      "name": "cumulative_model_share",
+      "title": "Cumulative model-selection share",
+      "caption": "The router\u2019s selection share over all questions answered so far, averaged across five orders. Gray marks its 30 warm-up questions.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "llm_baselines",
+      "name": "rolling_model_share",
+      "title": "Rolling model-selection share",
+      "caption": "The router\u2019s selection share over the last 100 questions, averaged across five orders. Gray marks its 30 warm-up questions.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "all_policies",
+      "name": "cumulative_reward",
+      "title": "Cumulative mean reward",
+      "caption": "Uses orders 1, 2, 3, 4, 5 where recorded. The original blended predictor uses its saved orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "all_policies",
+      "name": "cumulative_accuracy",
+      "title": "Cumulative accuracy",
+      "caption": "Uses orders 1, 2, 3, 4, 5 where recorded. The original blended predictor uses its saved orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "all_policies",
+      "name": "cumulative_cost",
+      "title": "Cumulative tracked cost",
+      "caption": "Uses orders 1, 2, 3, 4, 5 where recorded. The original blended predictor uses its saved orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "all_policies",
+      "name": "cumulative_response_time",
+      "title": "Cumulative mean answering time",
+      "caption": "Uses orders 1, 2, 3, 4, 5 where recorded. The original blended predictor uses its saved orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions. Timing covers the answering call. The two live ablations use client wall time. Historical logs use provider timestamps when available and client wall time otherwise.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "all_policies",
+      "name": "rolling_reward",
+      "title": "Mean reward",
+      "caption": "Uses orders 1, 2, 3, 4, 5 where recorded. The original blended predictor uses its saved orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders for routers. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "all_policies",
+      "name": "rolling_accuracy",
+      "title": "Answer accuracy",
+      "caption": "Uses orders 1, 2, 3, 4, 5 where recorded. The original blended predictor uses its saved orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders for routers. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "all_policies",
+      "name": "rolling_cost",
+      "title": "Tracked cost",
+      "caption": "Uses orders 1, 2, 3, 4, 5 where recorded. The original blended predictor uses its saved orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders for routers. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "all_policies",
+      "name": "rolling_response_time",
+      "title": "Answering response time",
+      "caption": "Uses orders 1, 2, 3, 4, 5 where recorded. The original blended predictor uses its saved orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders for routers. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions. Timing covers the answering call. The two live ablations use client wall time. Historical logs use provider timestamps when available and client wall time otherwise.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "all_policies_matched",
+      "name": "cumulative_reward",
+      "title": "Cumulative mean reward",
+      "caption": "Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "all_policies_matched",
+      "name": "cumulative_accuracy",
+      "title": "Cumulative accuracy",
+      "caption": "Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "all_policies_matched",
+      "name": "cumulative_cost",
+      "title": "Cumulative tracked cost",
+      "caption": "Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "all_policies_matched",
+      "name": "cumulative_response_time",
+      "title": "Cumulative mean answering time",
+      "caption": "Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions. Timing covers the answering call. The two live ablations use client wall time. Historical logs use provider timestamps when available and client wall time otherwise.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "all_policies_matched",
+      "name": "rolling_reward",
+      "title": "Mean reward",
+      "caption": "Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders for routers. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "all_policies_matched",
+      "name": "rolling_accuracy",
+      "title": "Answer accuracy",
+      "caption": "Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders for routers. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "all_policies_matched",
+      "name": "rolling_cost",
+      "title": "Tracked cost",
+      "caption": "Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders for routers. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "all_policies_matched",
+      "name": "rolling_response_time",
+      "title": "Answering response time",
+      "caption": "Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders for routers. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions. Timing covers the answering call. The two live ablations use client wall time. Historical logs use provider timestamps when available and client wall time otherwise.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "figures",
+      "name": "paired_correct_answers_vs_mini",
+      "title": "Correct answers gained or lost versus always using Mini",
+      "caption": "Both policies are scored on the same question at each position. Curves average shared orders 1, 2, 3, 4, 5. Bands show one sample SD across orders. The fixed GPT-4.1 Mini answers come from the saved baseline. Gray marks the routers\u2019 warm-up.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "figures",
+      "name": "paired_reward_gap_over_time",
+      "title": "When did the LLM scorer lose reward?",
+      "caption": "Curves average the paired reward difference across five live orders. Bands show one sample SD. Both lines use the same LLM routing decisions and answers. Their separation is the scoring cost penalty. Curves start after 20 observations, and gray marks the 30 warm-up questions.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "figures",
+      "name": "cumulative_nano_calls",
+      "title": "When the router started choosing GPT-5 Nano",
+      "caption": "The highlighted original and LLM runs had the most Nano calls in their respective conditions. The no-predictor line uses the same order as the highlighted LLM run. The 30 forced choices are excluded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "warm_start",
+      "name": "cumulative_cost_3warm",
+      "title": "Cumulative cost with 3 warm-up questions",
+      "caption": "Offline replay on shared orders 1, 2, 3, 4, 5. Bands show one sample SD across orders. Gray marks the warm-up. The LLM line includes the recorded scorer cost. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "warm_start",
+      "name": "rolling_cost_3warm",
+      "title": "Tracked cost with 3 warm-up questions (replay)",
+      "caption": "Offline replay on shared orders 1, 2, 3, 4, 5. Bands show one sample SD across orders. Gray marks the warm-up. The LLM line includes the recorded scorer cost. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "warm_start",
+      "name": "cumulative_cost_30warm",
+      "title": "Cumulative cost with 30 warm-up questions",
+      "caption": "Offline replay on shared orders 1, 2, 3, 4, 5. Bands show one sample SD across orders. Gray marks the warm-up. The LLM line includes the recorded scorer cost. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "warm_start",
+      "name": "rolling_cost_30warm",
+      "title": "Tracked cost with 30 warm-up questions (replay)",
+      "caption": "Offline replay on shared orders 1, 2, 3, 4, 5. Bands show one sample SD across orders. Gray marks the warm-up. The LLM line includes the recorded scorer cost. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    },
+    {
+      "folder": "warm_start",
+      "name": "total_cost_by_warm_up",
+      "title": "Tracked cost with 3 vs 30 warm-up questions",
+      "caption": "Offline replay averages across orders 1, 2, 3, 4, 5. Every policy reuses the same saved answer for each question and model. The LLM bars include recorded scoring charges. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "plot_panels": 1
+    }
+  ]
+}

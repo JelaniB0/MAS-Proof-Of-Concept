@@ -1,5 +1,5 @@
 {
-  "created_at_utc": "2026-12-08T20:21:12.652962+00:00",
+  "created_at_utc": "2026-12-18T17:10:31.277726+00:00",
   "figures": [
     {
       "file": "01_difficulty_training_convergence.png",
@@ -140,6 +140,318 @@
         1242
       ],
       "sha256": "4489ae226aaa1e6a3c29663e26e5168f21051803928d2ee7d27aab59be8214d7"
+    },
+    {
+      "file": "routing_3warm/accuracy.png",
+      "caption": "Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders. Dashed lines show fixed models. Gray marks the routers\u2019 3 warm-up questions.",
+      "recommended_use": "Live routing with 3 warm-up questions.",
+      "source": "results/visuals/live_ablation_3warm/all_policies_matched/cumulative_accuracy.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1924,
+        1267
+      ],
+      "sha256": "5add84dab902aad84b496f05259008b6dcf172d5f27ed6e75a8bada056c938e5"
+    },
+    {
+      "file": "routing_3warm/reward.png",
+      "caption": "Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders. Dashed lines show fixed models. Gray marks the routers\u2019 3 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "recommended_use": "Live routing with 3 warm-up questions.",
+      "source": "results/visuals/live_ablation_3warm/all_policies_matched/cumulative_reward.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1925,
+        1267
+      ],
+      "sha256": "6f8681a0f016612eaa8cd51c22f2c5d79ee7741a428e9b0c68556ab029808438"
+    },
+    {
+      "file": "routing_3warm/tracked_cost.png",
+      "caption": "Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders. Dashed lines show fixed models. Gray marks the routers\u2019 3 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "recommended_use": "Live routing with 3 warm-up questions.",
+      "source": "results/visuals/live_ablation_3warm/all_policies_matched/cumulative_cost.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1925,
+        1267
+      ],
+      "sha256": "54b853a20f0a15f0e2c266a05dba5a839d072b8eaba38240b46f5b3cbd5220f5"
+    },
+    {
+      "file": "routing_3warm/answering_time.png",
+      "caption": "Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders. Dashed lines show fixed models. Gray marks the routers\u2019 3 warm-up questions. Timing covers the answering call. The two live ablations use client wall time. Historical logs use provider timestamps when available and client wall time otherwise.",
+      "recommended_use": "Live routing with 3 warm-up questions.",
+      "source": "results/visuals/live_ablation_3warm/all_policies_matched/cumulative_response_time.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1925,
+        1267
+      ],
+      "sha256": "6447f5c263daebdf5e0a232b8b0360627f133166941698466fa9993e2bacdff0"
+    },
+    {
+      "file": "routing_3warm/adaptive_model_share.png",
+      "caption": "Mean selection share on shared orders 1, 2, 3, 4, 5, with 2,213 adaptive choices per condition and order. The 3 forced warm-up choices are excluded.",
+      "recommended_use": "Live routing with 3 warm-up questions.",
+      "source": "results/visuals/live_ablation_3warm/figures/adaptive_model_share.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1925,
+        1267
+      ],
+      "sha256": "9343e3e0ee9ddeba2f9d1a7a1d1c202e860d349712caeed5b9367233619e482c"
+    },
+    {
+      "file": "routing_3warm/llm_reward_gap.png",
+      "caption": "For each order, the two bars add to the diamond. Answering outcomes include correctness and answering cost. The scorer penalty is the additional API cost divided by the reward budget.",
+      "recommended_use": "Live routing with 3 warm-up questions.",
+      "source": "results/visuals/live_ablation_3warm/figures/reward_gap.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1924,
+        1267
+      ],
+      "sha256": "769dca25ba7130b69910d6026d698c579c138fdd546ae2b7c6ca244717128c70"
+    },
+    {
+      "file": "routing_30warm/accuracy.png",
+      "caption": "Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions.",
+      "recommended_use": "Live routing with 30 warm-up questions.",
+      "source": "results/visuals/live_ablation/all_policies_matched/cumulative_accuracy.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1924,
+        1267
+      ],
+      "sha256": "770aa190e1e68d9855040befcfca72e1d0a8ccabe9f16306c47efacd73e00fbf"
+    },
+    {
+      "file": "routing_30warm/reward.png",
+      "caption": "Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "recommended_use": "Live routing with 30 warm-up questions.",
+      "source": "results/visuals/live_ablation/all_policies_matched/cumulative_reward.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1925,
+        1267
+      ],
+      "sha256": "182c004decaf9f2cdb37f56cd270190613fb5dccd28207034e1530a4fa8c6197"
+    },
+    {
+      "file": "routing_30warm/tracked_cost.png",
+      "caption": "Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "recommended_use": "Live routing with 30 warm-up questions.",
+      "source": "results/visuals/live_ablation/all_policies_matched/cumulative_cost.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1925,
+        1267
+      ],
+      "sha256": "815bcc540e6bc4a5a4b388ec92a4726d2b28af74dc87d11186499289ebec419d"
+    },
+    {
+      "file": "routing_30warm/answering_time.png",
+      "caption": "Every policy uses the same shared orders (1, 2, 3, 4, 5). Legends show full-run means or totals with sample SD. Shading shows \u00b11 SD across orders. Dashed lines show fixed models. Gray marks the routers\u2019 30 warm-up questions. Timing covers the answering call. The two live ablations use client wall time. Historical logs use provider timestamps when available and client wall time otherwise.",
+      "recommended_use": "Live routing with 30 warm-up questions.",
+      "source": "results/visuals/live_ablation/all_policies_matched/cumulative_response_time.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1925,
+        1267
+      ],
+      "sha256": "85018739b2ed68ebba90343b667766b783a57542fc76bedbceacf0668234c21a"
+    },
+    {
+      "file": "routing_30warm/adaptive_model_share.png",
+      "caption": "Mean selection share on shared orders 1, 2, 3, 4, 5, with 2,186 adaptive choices per condition and order. The 30 forced warm-up choices are excluded.",
+      "recommended_use": "Live routing with 30 warm-up questions.",
+      "source": "results/visuals/live_ablation/figures/adaptive_model_share.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1925,
+        1267
+      ],
+      "sha256": "897fec4ecd332dd49a697ba66fdee0b8ca7af389bda632652885231d80f0691d"
+    },
+    {
+      "file": "routing_30warm/llm_reward_gap.png",
+      "caption": "For each order, the two bars add to the diamond. Answering outcomes include correctness and answering cost. The scorer penalty is the additional API cost divided by the reward budget.",
+      "recommended_use": "Live routing with 30 warm-up questions.",
+      "source": "results/visuals/live_ablation/figures/reward_gap.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1924,
+        1267
+      ],
+      "sha256": "253a55d650df6d5ae77d18241a7fb6843770755a113e4070d7587a8c4a1ed1ca"
+    },
+    {
+      "file": "routing_warmup_comparison/accuracy.png",
+      "caption": "Each line connects results for the same order. Diamonds and whiskers show the mean \u00b1 sample SD across orders. Both lengths use fresh answering calls.",
+      "recommended_use": "Live comparison of 3 and 30 warm-up questions.",
+      "source": "results/visuals/live_warm_start_comparison/figures/accuracy.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1917,
+        1267
+      ],
+      "sha256": "e1ddcfea791a240d3544c0e934987473787b2af627eb77aeedd7c9723fa3413b"
+    },
+    {
+      "file": "routing_warmup_comparison/reward.png",
+      "caption": "Each line connects results for the same order. Diamonds and whiskers show the mean \u00b1 sample SD across orders. Both lengths use fresh answering calls. LLM scoring is included. The blended condition records answering cost only.",
+      "recommended_use": "Live comparison of 3 and 30 warm-up questions.",
+      "source": "results/visuals/live_warm_start_comparison/figures/reward.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1917,
+        1267
+      ],
+      "sha256": "b512e72a8af30b3324cd7180f78f6e87867497805ec3d8c1a6993b0c28a94469"
+    },
+    {
+      "file": "routing_warmup_comparison/tracked_cost.png",
+      "caption": "Each line connects results for the same order. Diamonds and whiskers show the mean \u00b1 sample SD across orders. Both lengths use fresh answering calls. LLM scoring is included. The blended condition records answering cost only.",
+      "recommended_use": "Live comparison of 3 and 30 warm-up questions.",
+      "source": "results/visuals/live_warm_start_comparison/figures/tracked_cost.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1917,
+        1267
+      ],
+      "sha256": "34bf85029368a58626d383c949bb7c7e884ac217b3129a643b3115f9e1df49f2"
+    },
+    {
+      "file": "routing_warmup_comparison/answering_time.png",
+      "caption": "Each line connects results for the same order. Diamonds and whiskers show the mean \u00b1 sample SD across orders. Both lengths use fresh answering calls. This timing covers the answering call; historical and newer runs can use different clocks.",
+      "recommended_use": "Live comparison of 3 and 30 warm-up questions.",
+      "source": "results/visuals/live_warm_start_comparison/figures/answering_time.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1917,
+        1267
+      ],
+      "sha256": "69de7c849ce7d023525d1d17762cf2ceb03f51b7defa666e7bcac253b40451fc"
+    },
+    {
+      "file": "routing_warmup_comparison/accuracy_by_policy_and_order.png",
+      "caption": "Cells show full-run accuracy. Color shows the percentage-point difference versus always using GPT-4.1 Mini. The fixed baselines reuse the same answers across orders. Router cells use each run\u2019s observed answers.",
+      "recommended_use": "Live comparison of 3 and 30 warm-up questions.",
+      "source": "results/visuals/live_warm_start_comparison/figures/accuracy_by_policy_and_order.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1834,
+        1267
+      ],
+      "sha256": "c025b234dc03de1d2b88308d1ef53a040e392c02acedba41ef441da4b80c5f65"
+    },
+    {
+      "file": "routing_warmup_comparison/all_policy_cost_accuracy.png",
+      "caption": "Points show full-run means for Orders 1\u20135. Whiskers show \u00b11 sample SD in cost and accuracy. Each fixed model appears once because both warm-up reports reuse its recorded answers. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "recommended_use": "Live comparison of 3 and 30 warm-up questions.",
+      "source": "results/visuals/live_warm_start_comparison/figures/all_policy_cost_accuracy.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1926,
+        1267
+      ],
+      "sha256": "f0029e3901bc53cbcef97f1c46def5503fa0a1e7d228917fc7d47d18a0a3c9db"
+    },
+    {
+      "file": "routing_warmup_comparison/cumulative_reward_gap_3warm.png",
+      "caption": "At each question, we subtract the reward from always using GPT-4.1 Mini and add the difference to the running total. Positive values favor the policy. Lines average Orders 1\u20135, with bands showing \u00b11 sample SD. Gray marks warm-up. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "recommended_use": "Live comparison of 3 and 30 warm-up questions.",
+      "source": "results/visuals/live_warm_start_comparison/figures/cumulative_reward_gap_3warm.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1923,
+        1267
+      ],
+      "sha256": "c787634b97c28eb13ebb9561c509fa220c7b0e1f81a35ea2bf6207bb6fa49c88"
+    },
+    {
+      "file": "routing_warmup_comparison/cumulative_reward_gap_30warm.png",
+      "caption": "At each question, we subtract the reward from always using GPT-4.1 Mini and add the difference to the running total. Positive values favor the policy. Lines average Orders 1\u20135, with bands showing \u00b11 sample SD. Gray marks warm-up. LLM scoring charges are included. The original logs include answering cost only. Original predictor cost, tokens, and timing were unrecorded.",
+      "recommended_use": "Live comparison of 3 and 30 warm-up questions.",
+      "source": "results/visuals/live_warm_start_comparison/figures/cumulative_reward_gap_30warm.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1923,
+        1267
+      ],
+      "sha256": "373ffacfa2043147b8311ec9726a340ffb83cb2ecfbd78795f00b16c5a5e5799"
+    },
+    {
+      "file": "routing_warmup_comparison/model_share_original_3warm.png",
+      "caption": "Each band shows a model\u2019s share of answering calls through that question, averaged across Orders 1\u20135. The dashed line marks the end of warm-up. Legend percentages show the final shares.",
+      "recommended_use": "Live comparison of 3 and 30 warm-up questions.",
+      "source": "results/visuals/live_warm_start_comparison/model_selection/original_3warm.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1925,
+        1267
+      ],
+      "sha256": "3fd691efe844ae0635964f474feb7fe1e923c30e144d2880330605198341992b"
+    },
+    {
+      "file": "routing_warmup_comparison/model_share_original_30warm.png",
+      "caption": "Each band shows a model\u2019s share of answering calls through that question, averaged across Orders 1\u20135. The dashed line marks the end of warm-up. Legend percentages show the final shares.",
+      "recommended_use": "Live comparison of 3 and 30 warm-up questions.",
+      "source": "results/visuals/live_warm_start_comparison/model_selection/original_30warm.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1925,
+        1267
+      ],
+      "sha256": "3a586e86c4acf3f0b2ff259cbf5ad752c0c549037e6ad3e26e6be6207db24372"
+    },
+    {
+      "file": "routing_warmup_comparison/model_share_llm_3warm.png",
+      "caption": "Each band shows a model\u2019s share of answering calls through that question, averaged across Orders 1\u20135. The dashed line marks the end of warm-up. Legend percentages show the final shares.",
+      "recommended_use": "Live comparison of 3 and 30 warm-up questions.",
+      "source": "results/visuals/live_warm_start_comparison/model_selection/llm_3warm.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1925,
+        1267
+      ],
+      "sha256": "c6d1fc004d55a27f45499fa886fbf9cb5aebc9e7c77db2a7b922311d9cb25a94"
+    },
+    {
+      "file": "routing_warmup_comparison/model_share_llm_30warm.png",
+      "caption": "Each band shows a model\u2019s share of answering calls through that question, averaged across Orders 1\u20135. The dashed line marks the end of warm-up. Legend percentages show the final shares.",
+      "recommended_use": "Live comparison of 3 and 30 warm-up questions.",
+      "source": "results/visuals/live_warm_start_comparison/model_selection/llm_30warm.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1925,
+        1267
+      ],
+      "sha256": "89bc294e22b63a250f66589fefd4f7dc7c2c10ccd356121658ca1b9c97a2f0a4"
+    },
+    {
+      "file": "routing_warmup_comparison/model_share_none_3warm.png",
+      "caption": "Each band shows a model\u2019s share of answering calls through that question, averaged across Orders 1\u20135. The dashed line marks the end of warm-up. Legend percentages show the final shares.",
+      "recommended_use": "Live comparison of 3 and 30 warm-up questions.",
+      "source": "results/visuals/live_warm_start_comparison/model_selection/none_3warm.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1925,
+        1267
+      ],
+      "sha256": "e97f8db6fbae1a1e34f7cd73521ccfdf4568d9aa38922545bb51e977237e932b"
+    },
+    {
+      "file": "routing_warmup_comparison/model_share_none_30warm.png",
+      "caption": "Each band shows a model\u2019s share of answering calls through that question, averaged across Orders 1\u20135. The dashed line marks the end of warm-up. Legend percentages show the final shares.",
+      "recommended_use": "Live comparison of 3 and 30 warm-up questions.",
+      "source": "results/visuals/live_warm_start_comparison/model_selection/none_30warm.png",
+      "method": "Copied from the matched live evaluation.",
+      "pixels": [
+        1925,
+        1267
+      ],
+      "sha256": "aff2ba555d0fdebb412e9ca54c0b97c1332674289bed484de53a2b1991e6ecbc"
     }
   ],
   "sources": [
@@ -176,6 +488,122 @@
       "sha256": "01b1527b8b3b5a80376bc9e21a1eb4757c788a195292eaf7ed67248d810b0df3"
     },
     {
+      "path": "results/visuals/live_ablation/all_policies_matched/cumulative_accuracy.png",
+      "sha256": "770aa190e1e68d9855040befcfca72e1d0a8ccabe9f16306c47efacd73e00fbf"
+    },
+    {
+      "path": "results/visuals/live_ablation/all_policies_matched/cumulative_cost.png",
+      "sha256": "815bcc540e6bc4a5a4b388ec92a4726d2b28af74dc87d11186499289ebec419d"
+    },
+    {
+      "path": "results/visuals/live_ablation/all_policies_matched/cumulative_response_time.png",
+      "sha256": "85018739b2ed68ebba90343b667766b783a57542fc76bedbceacf0668234c21a"
+    },
+    {
+      "path": "results/visuals/live_ablation/all_policies_matched/cumulative_reward.png",
+      "sha256": "182c004decaf9f2cdb37f56cd270190613fb5dccd28207034e1530a4fa8c6197"
+    },
+    {
+      "path": "results/visuals/live_ablation/figures/adaptive_model_share.png",
+      "sha256": "897fec4ecd332dd49a697ba66fdee0b8ca7af389bda632652885231d80f0691d"
+    },
+    {
+      "path": "results/visuals/live_ablation/figures/reward_gap.png",
+      "sha256": "253a55d650df6d5ae77d18241a7fb6843770755a113e4070d7587a8c4a1ed1ca"
+    },
+    {
+      "path": "results/visuals/live_ablation/manifest.json",
+      "sha256": "d52595e1b050cd81d9f879bed3c2842163e0d3a04987e6d75edcce3cab230049"
+    },
+    {
+      "path": "results/visuals/live_ablation_3warm/all_policies_matched/cumulative_accuracy.png",
+      "sha256": "5add84dab902aad84b496f05259008b6dcf172d5f27ed6e75a8bada056c938e5"
+    },
+    {
+      "path": "results/visuals/live_ablation_3warm/all_policies_matched/cumulative_cost.png",
+      "sha256": "54b853a20f0a15f0e2c266a05dba5a839d072b8eaba38240b46f5b3cbd5220f5"
+    },
+    {
+      "path": "results/visuals/live_ablation_3warm/all_policies_matched/cumulative_response_time.png",
+      "sha256": "6447f5c263daebdf5e0a232b8b0360627f133166941698466fa9993e2bacdff0"
+    },
+    {
+      "path": "results/visuals/live_ablation_3warm/all_policies_matched/cumulative_reward.png",
+      "sha256": "6f8681a0f016612eaa8cd51c22f2c5d79ee7741a428e9b0c68556ab029808438"
+    },
+    {
+      "path": "results/visuals/live_ablation_3warm/figures/adaptive_model_share.png",
+      "sha256": "9343e3e0ee9ddeba2f9d1a7a1d1c202e860d349712caeed5b9367233619e482c"
+    },
+    {
+      "path": "results/visuals/live_ablation_3warm/figures/reward_gap.png",
+      "sha256": "769dca25ba7130b69910d6026d698c579c138fdd546ae2b7c6ca244717128c70"
+    },
+    {
+      "path": "results/visuals/live_ablation_3warm/manifest.json",
+      "sha256": "527481653db91db71fb3598012947f24b2b8db33720bc1c523130cd4e116fa14"
+    },
+    {
+      "path": "results/visuals/live_warm_start_comparison/figures/accuracy.png",
+      "sha256": "e1ddcfea791a240d3544c0e934987473787b2af627eb77aeedd7c9723fa3413b"
+    },
+    {
+      "path": "results/visuals/live_warm_start_comparison/figures/accuracy_by_policy_and_order.png",
+      "sha256": "c025b234dc03de1d2b88308d1ef53a040e392c02acedba41ef441da4b80c5f65"
+    },
+    {
+      "path": "results/visuals/live_warm_start_comparison/figures/all_policy_cost_accuracy.png",
+      "sha256": "f0029e3901bc53cbcef97f1c46def5503fa0a1e7d228917fc7d47d18a0a3c9db"
+    },
+    {
+      "path": "results/visuals/live_warm_start_comparison/figures/answering_time.png",
+      "sha256": "69de7c849ce7d023525d1d17762cf2ceb03f51b7defa666e7bcac253b40451fc"
+    },
+    {
+      "path": "results/visuals/live_warm_start_comparison/figures/cumulative_reward_gap_30warm.png",
+      "sha256": "373ffacfa2043147b8311ec9726a340ffb83cb2ecfbd78795f00b16c5a5e5799"
+    },
+    {
+      "path": "results/visuals/live_warm_start_comparison/figures/cumulative_reward_gap_3warm.png",
+      "sha256": "c787634b97c28eb13ebb9561c509fa220c7b0e1f81a35ea2bf6207bb6fa49c88"
+    },
+    {
+      "path": "results/visuals/live_warm_start_comparison/figures/reward.png",
+      "sha256": "b512e72a8af30b3324cd7180f78f6e87867497805ec3d8c1a6993b0c28a94469"
+    },
+    {
+      "path": "results/visuals/live_warm_start_comparison/figures/tracked_cost.png",
+      "sha256": "34bf85029368a58626d383c949bb7c7e884ac217b3129a643b3115f9e1df49f2"
+    },
+    {
+      "path": "results/visuals/live_warm_start_comparison/manifest.json",
+      "sha256": "cb74a0247eb1633970dcc4a2f2c87b0163eb8af1e97d2bcc2b79f65e727672f7"
+    },
+    {
+      "path": "results/visuals/live_warm_start_comparison/model_selection/llm_30warm.png",
+      "sha256": "89bc294e22b63a250f66589fefd4f7dc7c2c10ccd356121658ca1b9c97a2f0a4"
+    },
+    {
+      "path": "results/visuals/live_warm_start_comparison/model_selection/llm_3warm.png",
+      "sha256": "c6d1fc004d55a27f45499fa886fbf9cb5aebc9e7c77db2a7b922311d9cb25a94"
+    },
+    {
+      "path": "results/visuals/live_warm_start_comparison/model_selection/none_30warm.png",
+      "sha256": "aff2ba555d0fdebb412e9ca54c0b97c1332674289bed484de53a2b1991e6ecbc"
+    },
+    {
+      "path": "results/visuals/live_warm_start_comparison/model_selection/none_3warm.png",
+      "sha256": "e97f8db6fbae1a1e34f7cd73521ccfdf4568d9aa38922545bb51e977237e932b"
+    },
+    {
+      "path": "results/visuals/live_warm_start_comparison/model_selection/original_30warm.png",
+      "sha256": "3a586e86c4acf3f0b2ff259cbf5ad752c0c549037e6ad3e26e6be6207db24372"
+    },
+    {
+      "path": "results/visuals/live_warm_start_comparison/model_selection/original_3warm.png",
+      "sha256": "3fd691efe844ae0635964f474feb7fe1e923c30e144d2880330605198341992b"
+    },
+    {
       "path": "results/visuals/manifest.json",
       "sha256": "8780a57b9cbd12273675b10a15d9c092a1ec2b89df2b6dd8f40b6dc08abf7973"
     },
@@ -200,5 +628,5 @@
       "sha256": "c120dfaf45bf5b641ad23cb7577805fee4ab812c60db012c67275a278edb3e03"
     }
   ],
-  "scope": "Selected existing LinUCB figures plus predictor charts rendered from saved training/evaluation metrics. No models retrained."
+  "scope": "Current live routing, earlier routing pilot, and saved predictor training/evaluation metrics."
 }

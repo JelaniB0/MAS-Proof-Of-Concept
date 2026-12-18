@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="770.141562pt" height="506.88pt" viewBox="0 0 770.141562 506.88" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-17T19:26:36.053218</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 506.88 
+L 770.141562 506.88 
+L 770.141562 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 44.103906 419.717656 
+L 762.941563 419.717656 
+L 762.941563 71.980719 
+L 44.103906 71.980719 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 76.778345 419.717656 
+L 149.388209 419.717656 
+L 149.388209 221.757573 
+L 76.778345 221.757573 
+z
+" clip-path="url(#p3a73c5e01b)" style="fill: #3b82f6"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 327.157187 419.717656 
+L 399.767052 419.717656 
+L 399.767052 227.479882 
+L 327.157187 227.479882 
+z
+" clip-path="url(#p3a73c5e01b)" style="fill: #3b82f6"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 577.53603 419.717656 
+L 650.145894 419.717656 
+L 650.145894 213.188625 
+L 577.53603 213.188625 
+z
+" clip-path="url(#p3a73c5e01b)" style="fill: #3b82f6"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 76.778345 221.757573 
+L 149.388209 221.757573 
+L 149.388209 221.757573 
+L 76.778345 221.757573 
+z
+" clip-path="url(#p3a73c5e01b)" style="fill: #b45309"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 327.157187 227.479882 
+L 399.767052 227.479882 
+L 399.767052 129.851339 
+L 327.157187 129.851339 
+z
+" clip-path="url(#p3a73c5e01b)" style="fill: #b45309"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 577.53603 213.188625 
+L 650.145894 213.188625 
+L 650.145894 213.188625 
+L 577.53603 213.188625 
+z
+" clip-path="url(#p3a73c5e01b)" style="fill: #b45309"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 156.899575 419.717656 
+L 229.509439 419.717656 
+L 229.509439 218.416956 
+L 156.899575 218.416956 
+z
+" clip-path="url(#p3a73c5e01b)" style="fill: #3b82f6"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 407.278417 419.717656 
+L 479.888281 419.717656 
+L 479.888281 225.130286 
+L 407.278417 225.130286 
+z
+" clip-path="url(#p3a73c5e01b)" style="fill: #3b82f6"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 657.657259 419.717656 
+L 730.267124 419.717656 
+L 730.267124 229.963909 
+L 657.657259 229.963909 
+z
+" clip-path="url(#p3a73c5e01b)" style="fill: #3b82f6"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 156.899575 218.416956 
+L 229.509439 218.416956 
+L 229.509439 218.416956 
+L 156.899575 218.416956 
+z
+" clip-path="url(#p3a73c5e01b)" style="fill: #b45309"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 407.278417 225.130286 
+L 479.888281 225.130286 
+L 479.888281 127.501742 
+L 407.278417 127.501742 
+z
+" clip-path="url(#p3a73c5e01b)" style="fill: #b45309"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 657.657259 229.963909 
+L 730.267124 229.963909 
+L 730.267124 229.963909 
+L 657.657259 229.963909 
+z
+" clip-path="url(#p3a73c5e01b)" style="fill: #b45309"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 153.143892 419.717656 
+L 153.143892 71.980719 
+" clip-path="url(#p3a73c5e01b)" style="fill: none; stroke: #cbd5e1; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m4f644633ec" d="M 0 0 
+L 0 3.5 
+" style="stroke: #475569; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m4f644633ec" x="153.143892" y="419.717656" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #475569" x="153.143892" y="434.316094" transform="rotate(-0 153.143892 434.316094)">Original blended predictor</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 403.522734 419.717656 
+L 403.522734 71.980719 
+" clip-path="url(#p3a73c5e01b)" style="fill: none; stroke: #cbd5e1; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m4f644633ec" x="403.522734" y="419.717656" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #475569" x="403.522734" y="434.316094" transform="rotate(-0 403.522734 434.316094)">LLM difficulty scorer</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 653.901577 419.717656 
+L 653.901577 71.980719 
+" clip-path="url(#p3a73c5e01b)" style="fill: none; stroke: #cbd5e1; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m4f644633ec" x="653.901577" y="419.717656" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #475569" x="653.901577" y="434.316094" transform="rotate(-0 653.901577 434.316094)">No predictor</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7">
+      <path d="M 44.103906 419.717656 
+L 762.941563 419.717656 
+" clip-path="url(#p3a73c5e01b)" style="fill: none; stroke: #cbd5e1; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <defs>
+       <path id="md2e658b432" d="M 0 0 
+L -3.5 0 
+" style="stroke: #475569; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#md2e658b432" x="44.103906" y="419.717656" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #475569" x="37.103906" y="423.516484" transform="rotate(-0 37.103906 423.516484)">0.0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_9">
+      <path d="M 44.103906 356.810802 
+L 762.941563 356.810802 
+" clip-path="url(#p3a73c5e01b)" style="fill: none; stroke: #cbd5e1; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#md2e658b432" x="44.103906" y="356.810802" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #475569" x="37.103906" y="360.60963" transform="rotate(-0 37.103906 360.60963)">0.2</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_11">
+      <path d="M 44.103906 293.903948 
+L 762.941563 293.903948 
+" clip-path="url(#p3a73c5e01b)" style="fill: none; stroke: #cbd5e1; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#md2e658b432" x="44.103906" y="293.903948" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #475569" x="37.103906" y="297.702776" transform="rotate(-0 37.103906 297.702776)">0.4</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_13">
+      <path d="M 44.103906 230.997094 
+L 762.941563 230.997094 
+" clip-path="url(#p3a73c5e01b)" style="fill: none; stroke: #cbd5e1; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#md2e658b432" x="44.103906" y="230.997094" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #475569" x="37.103906" y="234.795922" transform="rotate(-0 37.103906 234.795922)">0.6</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_15">
+      <path d="M 44.103906 168.09024 
+L 762.941563 168.09024 
+" clip-path="url(#p3a73c5e01b)" style="fill: none; stroke: #cbd5e1; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#md2e658b432" x="44.103906" y="168.09024" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #475569" x="37.103906" y="171.889068" transform="rotate(-0 37.103906 171.889068)">0.8</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_17">
+      <path d="M 44.103906 105.183386 
+L 762.941563 105.183386 
+" clip-path="url(#p3a73c5e01b)" style="fill: none; stroke: #cbd5e1; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#md2e658b432" x="44.103906" y="105.183386" style="fill: #475569; stroke: #475569; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #475569" x="37.103906" y="108.982214" transform="rotate(-0 37.103906 108.982214)">1.0</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #334155" x="14.798438" y="245.849187" transform="rotate(-90 14.798438 245.849187)">Mean tracked cost per run (USD)</text>
+    </g>
+   </g>
+   <g id="patch_15">
+    <path d="M 44.103906 419.717656 
+L 44.103906 71.980719 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 44.103906 419.717656 
+L 762.941562 419.717656 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #2563eb" transform="translate(88.19773 203.892124)">3 warm</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #2563eb" transform="translate(89.337496 214.694585)">$0.629</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #b45309" transform="translate(338.576573 111.985889)">3 warm</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #b45309" transform="translate(339.716338 122.78835)">$0.922</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0f766e" transform="translate(588.955415 195.323175)">3 warm</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0f766e" transform="translate(590.095181 206.125636)">$0.657</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #2563eb" transform="translate(181.455835 200.551507)">30 warm</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #2563eb" transform="translate(185.458726 211.353968)">$0.640</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #b45309" transform="translate(431.834677 109.636293)">30 warm</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #b45309" transform="translate(435.837568 120.438754)">$0.929</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0f766e" transform="translate(682.21352 212.09846)">30 warm</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans'; fill: #0f766e" transform="translate(686.21641 222.900921)">$0.603</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #0f172a" x="403.522734" y="53.980719" transform="rotate(-0 403.522734 53.980719)">Tracked cost with 3 vs 30 warm-up questions</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_17">
+     <path d="M 53.103906 88.579156 
+L 73.103906 88.579156 
+L 73.103906 81.579156 
+L 53.103906 81.579156 
+z
+" style="fill: #3b82f6"/>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="81.103906" y="88.579156" transform="rotate(-0 81.103906 88.579156)">Answering</text>
+    </g>
+    <g id="patch_18">
+     <path d="M 53.103906 103.579938 
+L 73.103906 103.579938 
+L 73.103906 96.579938 
+L 53.103906 96.579938 
+z
+" style="fill: #b45309"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #0f172a" x="81.103906" y="103.579938" transform="rotate(-0 81.103906 103.579938)">LLM scoring</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_20">
+   <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #334155" x="20.621563" y="14.842187" transform="rotate(-0 20.621563 14.842187)">Offline replay | Saved responses</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(20.621563 476.382529)">Offline replay averages across orders 1, 2, 3, 4, 5. Every policy reuses the same saved answer for each</text>
+   <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(20.621563 486.584854)">question and model. The LLM bars include recorded scoring charges. The original logs include answering cost</text>
+   <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; fill: #64748b" transform="translate(20.621563 496.787178)">only. Original predictor cost, tokens, and timing were unrecorded.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p3a73c5e01b">
+   <rect x="44.103906" y="71.980719" width="718.837656" height="347.736937"/>
+  </clipPath>
+ </defs>
+</svg>

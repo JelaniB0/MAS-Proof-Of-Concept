@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>LLM difficulty scorer vs fixed-model baselines</title><style>body{font:16px/1.55 system-ui;color:#0f172a;background:#f1f5f9;margin:0}main{max-width:1000px;margin:auto;padding:24px}section,.panel{background:white;padding:18px 24px;margin:18px 0;border:1px solid #dbe4ee;border-radius:10px}table{border-collapse:collapse;width:100%}th,td{padding:7px 12px;text-align:left;border-bottom:1px solid #dbe4ee}img{width:100%;display:block}a{color:#1d4ed8}.scroll{overflow-x:auto}</style><main><h1>LLM difficulty scorer vs fixed-model baselines</h1><p><a href="../index.html">Live comparison gallery</a></p><p>The router uses a 3-question warm-up. The router and fixed models use the same 2,216 questions in each of five orders. The table averages complete runs. Reward subtracts tracked cost divided by $0.001 from correctness. Tracked cost includes LLM scoring where used.</p><div class="panel scroll"><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Accuracy (%)</th>
+      <th>Tracked cost (USD)</th>
+      <th>Mean reward</th>
+    </tr>
+    <tr>
+      <th>Policy</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>LLM difficulty scorer</th>
+      <td>78.1137</td>
+      <td>0.9337</td>
+      <td>0.3598</td>
+    </tr>
+    <tr>
+      <th>Always GPT-5 Nano</th>
+      <td>54.9188</td>
+      <td>0.3492</td>
+      <td>0.3916</td>
+    </tr>
+    <tr>
+      <th>Always GPT-4.1 Mini</th>
+      <td>80.7310</td>
+      <td>0.6578</td>
+      <td>0.5105</td>
+    </tr>
+    <tr>
+      <th>Always GPT-5.1</th>
+      <td>88.6733</td>
+      <td>2.9391</td>
+      <td>-0.4396</td>
+    </tr>
+  </tbody>
+</table><p><a href="per_order.csv">Per-order results</a></p></div><section><h2>Correctness–cost reward over the run</h2><a href="cumulative_reward.png"><img src="cumulative_reward.png" alt="Correctness–cost reward over the run" loading="lazy"></a><p>Five matched question orders. The router used fresh answers and a 3-question warm-up; the fixed models use saved live answers on the same IDs. Bands show one sample SD across orders. Gray marks the router’s warm-up.</p><a href="cumulative_reward.svg">Editable SVG</a></section><section><h2>Tracked cost over the run</h2><a href="cumulative_total_tracked_cost_usd.png"><img src="cumulative_total_tracked_cost_usd.png" alt="Tracked cost over the run" loading="lazy"></a><p>Five matched question orders. The router used fresh answers and a 3-question warm-up; the fixed models use saved live answers on the same IDs. Bands show one sample SD across orders. Gray marks the router’s warm-up.</p><a href="cumulative_total_tracked_cost_usd.svg">Editable SVG</a></section><section><h2>Answer accuracy over the run</h2><a href="cumulative_correctness.png"><img src="cumulative_correctness.png" alt="Answer accuracy over the run" loading="lazy"></a><p>Five matched question orders. The router used fresh answers and a 3-question warm-up; the fixed models use saved live answers on the same IDs. Bands show one sample SD across orders. Gray marks the router’s warm-up.</p><a href="cumulative_correctness.svg">Editable SVG</a></section><section><h2>Answering time over the run</h2><a href="cumulative_answering_seconds.png"><img src="cumulative_answering_seconds.png" alt="Answering time over the run" loading="lazy"></a><p>Five matched question orders. The router used fresh answers and a 3-question warm-up; the fixed models use saved live answers on the same IDs. Bands show one sample SD across orders. Gray marks the router’s warm-up. Timing covers answering calls. Historical and newer runs can use different timing methods.</p><a href="cumulative_answering_seconds.svg">Editable SVG</a></section><section><h2>Cumulative model-selection share</h2><a href="cumulative_model_share.png"><img src="cumulative_model_share.png" alt="Cumulative model-selection share" loading="lazy"></a><p>The router’s selection share over all questions answered so far, averaged across five orders. Gray marks its 3 warm-up questions.</p><a href="cumulative_model_share.svg">Editable SVG</a></section><section><h2>Rolling model-selection share</h2><a href="rolling_model_share.png"><img src="rolling_model_share.png" alt="Rolling model-selection share" loading="lazy"></a><p>The router’s selection share over the last 100 questions, averaged across five orders. Gray marks its 3 warm-up questions.</p><a href="rolling_model_share.svg">Editable SVG</a></section></main></html>
