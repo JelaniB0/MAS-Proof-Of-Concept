@@ -84,18 +84,21 @@ from the baseline runner; plotting does not call the API or read credentials.
 
 ## Generate the graphs
 
-The published figures and summary tables are ready to browse. Regenerating the
-live figures requires the saved input files below. Plotting makes no API calls.
+The branch includes the inputs for the live figures. Plotting makes no API calls.
 
-- Under `results/updated_reward_results/remote_live/`, place the `results-live/`
-  (30-question) and `results-live-3warm/` (3-question) exports. Each contains
-  `results.csv` and `summary.json` in `run{order}_{warm}warm_{context}_live/`,
-  for Orders 1–5 and contexts `llm` and `none`.
-- Place `run_5_linucb_3warm.csv` and `run_5_linucb_30warm.csv` in
-  `results/updated_reward_results/randomized_runs/run5_random_order_5/`.
-  The branch already has the question orders, the fixed baselines, and the
-  blended results for Orders 1–4. The additional per-question run files are
-  separate from the published charts and derived summary tables.
+- The [live ablation exports](../updated_reward_results/remote_live/) include
+  `results.csv` and `summary.json` for the LLM scorer and no-predictor router on
+  Orders 1–5. `results-live/` uses a 30-question warm-up and
+  `results-live-3warm/` uses a 3-question warm-up.
+- The [randomized runs](../updated_reward_results/randomized_runs/) include the
+  fixed baselines and blended predictor results. The two `run_5_linucb_*warm.csv`
+  files complete the blended predictor's coverage of Orders 1–5.
+- The [question order files](../updated_reward_results/randomized_orders/) give
+  the four shuffles. Order 1 uses the original question sequence.
+
+The run CSVs include question IDs, model selections, correctness, token counts,
+tracked costs, timings, and reward. The live summary JSONs report completion and
+run totals.
 
 Regenerate both galleries and their paired comparison from the repository root.
 Use `--warm-start 3` or `--warm-start 30` to refresh just one gallery.

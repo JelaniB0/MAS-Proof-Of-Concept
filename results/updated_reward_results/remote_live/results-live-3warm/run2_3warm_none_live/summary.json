@@ -1,0 +1,41 @@
+{
+  "context": "none",
+  "answer_source": "live",
+  "question_order": "Run 2",
+  "warm_start": 3,
+  "completed": 2216,
+  "expected": 2216,
+  "complete": true,
+  "predictor_deployment": null,
+  "accuracy": 0.8122743682310469,
+  "total_answering_cost_usd": 0.6620358000000001,
+  "total_predictor_cost_usd": 0.0,
+  "total_tracked_cost_usd": 0.6620358000000001,
+  "new_api_cost_usd": 0.6620358000000012,
+  "answering_input_tokens": 141671,
+  "answering_output_tokens": 377898,
+  "predictor_input_tokens": 0,
+  "predictor_output_tokens": 0,
+  "total_input_tokens": 141671,
+  "total_output_tokens": 377898,
+  "mean_answering_seconds": 2.5116063717896426,
+  "mean_predictor_seconds": 0.0,
+  "mean_combined_seconds": 2.5116063717896426,
+  "mean_loop_wall_seconds": 2.5119258790911134,
+  "mean_reward": 0.513521750902527,
+  "mean_answering_only_reward": 0.513521750902527,
+  "predictor_fallbacks": 0,
+  "selected_models": {
+    "gpt-5-nano": 1,
+    "gpt-4.1-mini": 2214,
+    "gpt-5.1": 1
+  },
+  "adaptive_selected_models": {
+    "gpt-5-nano": 0,
+    "gpt-4.1-mini": 2213,
+    "gpt-5.1": 0
+  },
+  "latency_scope": "client wall time for live requests",
+  "predictor_cost_scope": "no predictor",
+  "pending_predictor_cost_usd": 0
+}
